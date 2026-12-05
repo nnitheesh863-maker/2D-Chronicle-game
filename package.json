@@ -1,0 +1,11 @@
+{
+  "name": "chronicle-commutator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "G1665: Chronicle Commutator unified monorepo root for Vercel deployment",
+  "scripts": {
+    "build": "node frontend/scripts/build.mjs",
+    "test": "npm test --prefix frontend && npm test --prefix backend"
+  }
+}

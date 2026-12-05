@@ -1,9 +1,13 @@
 // HTTP REST service talking to the Express + MongoDB backend with offline graceful fallback.
 
+const isLocalDev =
+  window.location.hostname === "localhost" ||
+  window.location.hostname === "127.0.0.1";
+
 const DEFAULT_API_BASE =
   window.__CHRONICLE_CONFIG__?.API_URL ||
-  document.querySelector('meta[name="chronicle-api-url"]')?.content ||
-  "http://localhost:4000";
+  document.querySelector('meta[name="chronicle-api-url"]')?.content?.trim() ||
+  (isLocalDev ? "http://localhost:4000" : window.location.origin);
 
 export class ApiService {
   constructor() {

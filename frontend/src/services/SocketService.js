@@ -1,13 +1,17 @@
 import { hudEvents } from "../ui/hudEvents.js";
 
+const isLocalDev =
+  window.location.hostname === "localhost" ||
+  window.location.hostname === "127.0.0.1";
+
 const DEFAULT_API_BASE =
   window.__CHRONICLE_CONFIG__?.API_URL ||
-  document.querySelector('meta[name="chronicle-api-url"]')?.content ||
-  "http://localhost:4000";
+  document.querySelector('meta[name="chronicle-api-url"]')?.content?.trim() ||
+  (isLocalDev ? "http://localhost:4000" : window.location.origin);
 
 const DEFAULT_SOCKET_URL =
   window.__CHRONICLE_CONFIG__?.SOCKET_URL ||
-  document.querySelector('meta[name="chronicle-socket-url"]')?.content ||
+  document.querySelector('meta[name="chronicle-socket-url"]')?.content?.trim() ||
   DEFAULT_API_BASE;
 
 // Dual-mode real-time service:
