@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#292B58" />
+    <meta
+      name="description"
+      content="G1665: Chronicle Commutator — An illuminated manuscript mechanical puzzle adventure."
+    />
+    <meta name="chronicle-api-url" content="http://localhost:4000" />
+    <meta name="chronicle-socket-url" content="http://localhost:4000" />
+    <title>G1665: Chronicle Commutator</title>
+    <link rel="icon" type="image/svg+xml" href="./public/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./src/styles/main.css" />
+    <link rel="stylesheet" href="./src/styles/animations.css" />
+    <link rel="stylesheet" href="./src/styles/menu.css" />
+    <link rel="stylesheet" href="./src/styles/game.css" />
+    <link rel="stylesheet" href="./src/styles/responsive.css" />
+    <!-- Optional Socket.IO client from CDN; game gracefully falls back if offline -->
+    <script
+      src="https://cdn.socket.io/4.8.1/socket.io.min.js"
+      crossorigin="anonymous"
+      defer
+    ></script>
+    <script type="module" src="./src/main.js"></script>
+  </head>
+  <body>
+    <main class="viewport-stage" aria-label="Chronicle Commutator Game Stage">
+      <div class="portrait-shell" id="portrait-shell">
+        <canvas
+          id="game-canvas"
+          width="540"
+          height="960"
+          aria-label="Illuminated Manuscript Commutator Board"
+        ></canvas>
+
+        <!-- In-Game HUD Overlay (Top + Bottom Action Dock) -->
+        <section id="screen-hud" class="screen-layer hud-layer" hidden>
+          <header class="hud-top">
+            <div class="hud-cluster">
+              <span class="hud-chapter-badge" id="hud-chapter">Ch. 1 · Easy</span>
+              <span class="hud-timer tabular" id="hud-timer">00:00</span>
+            </div>
+            <div class="hud-cluster">
+              <div class="hud-pill" title="Actions until 90-degree clockwise gravity rotation">
+                <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 4v14m0 0l-5-5m5 5l5-5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span id="hud-gravity">DOWN · 5</span>
+              </div>
+              <button
+                type="button"
+                id="btn-hud-pause"
+                class="icon-btn"
+                aria-label="Pause Game"
+              >
+                <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor" />
+                  <rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor" />
+                </svg>
+              </button>
+            </div>
+          </header>
+
+          <div class="hud-status-strip">
+            <div class="hud-metric">
+              <span class="metric-label">Rotors</span>
+              <strong id="hud-rotors" class="tabular">0/1</strong>
+            </div>
+            <div class="hud-metric">
+              <span class="metric-label">Seals</span>
+              <strong id="hud-seals" class="tabular">0/1</strong>
+            </div>
+            <div class="hud-metric ink-metric">
+              <span class="metric-label">Ink Risk</span>
+              <div class="ink-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="hud-ink-bar-wrap">
+                <div class="ink-bar-fill" id="hud-ink-fill"></div>
+              </div>
+              <strong id="hud-ink-pct" class="tabular">0%</strong>
+            </div>
+          </div>
+
+          <p class="hud-objective" id="hud-objective">
+            Align brush contacts to ignite the seal.
+          </p>
+
+          <div class="hud-toast" id="hud-feedback" role="status" aria-live="polite" hidden></div>
+
+          <footer class="hud-bottom">
+            <button type="button" id="btn-hud-restart" class="action-btn secondary-btn">
+              Restart
+            </button>
+            <button type="button" id="btn-hud-flip" class="action-btn primary-btn">
+              Flip Contact
+            </button>
+            <button type="button" id="btn-hud-sound" class="icon-btn" aria-label="Toggle Sound">
+              <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 9v6h4l5 4V5L9 9H5z" fill="currentColor" />
+                <path d="M17.5 8.5a5 5 0 0 1 0 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" />
+              </svg>
+            </button>
+          </footer>
+        </section>
+
+        <!-- Main Menu Screen -->
+        <section id="screen-main-menu" class="screen-layer menu-screen" aria-label="Main Menu">
+          <div class="menu-manuscript-card">
+            <div class="menu-crest" aria-hidden="true">
+              <svg viewBox="0 0 120 120" class="crest-svg">
+                <circle cx="60" cy="60" r="52" fill="#292B58" stroke="#C69A45" stroke-width="3" />
+                <circle cx="60" cy="60" r="38" fill="none" stroke="#55DDE0" stroke-width="2" stroke-dasharray="6 5" />
+                <path d="M60 16 L68 48 L104 60 L68 72 L60 104 L52 72 L16 60 L52 48 Z" fill="#C69A45" stroke="#FFF4D6" stroke-width="1.5" />
+                <circle cx="60" cy="60" r="11" fill="#55DDE0" stroke="#211A20" stroke-width="2" />
+              </svg>
+            </div>
+            <h1 class="game-title">Chronicle Commutator</h1>
+            <p class="game-subtitle">
+              A living medieval manuscript of rotating clockwork, direct-current seals, and shifting gravity.
+            </p>
+
+            <div class="realm-pill" id="realm-status-pill">
+              <span class="status-dot" id="realm-dot"></span>
+              <span id="realm-status-text">Local Sanctuary Mode</span>
+            </div>
+
+            <nav class="menu-actions" aria-label="Primary Game Actions">
+              <button type="button" id="btn-play" class="menu-btn menu-btn-primary">
+                Enter Workshop
+              </button>
+              <button type="button" id="btn-levels" class="menu-btn">
+                Chapters (1–5)
+              </button>
+              <button type="button" id="btn-leaderboard" class="menu-btn">
+                Chronicle Rankings
+              </button>
+              <button type="button" id="btn-how-to" class="menu-btn">
+                How to Play
+              </button>
+              <div class="menu-row-split">
+                <button type="button" id="btn-settings" class="menu-btn">
+                  Settings
+                </button>
+                <button type="button" id="btn-menu-sound" class="menu-btn">
+                  Sound: On
+                </button>
+              </div>
+            </nav>
+          </div>
+        </section>
+
+        <!-- Level Select Screen -->
+        <section id="screen-levels" class="screen-layer overlay-screen" hidden aria-label="Chapter Select">
+          <div class="panel-card">
+            <header class="panel-header">
+              <h2>Select Chapter</h2>
+              <button type="button" class="close-btn" data-pop-screen aria-label="Back to Menu">Back</button>
+            </header>
+            <div class="levels-list" id="levels-list"></div>
+          </div>
+        </section>
+
+        <!-- How To Play Screen -->
+        <section id="screen-how-to" class="screen-layer overlay-screen" hidden aria-label="How to Play">
+          <div class="panel-card">
+            <header class="panel-header">
+              <h2>Manuscript Guide</h2>
+              <button type="button" class="close-btn" data-pop-screen aria-label="Close Guide">Close</button>
+            </header>
+            <ul class="guide-list">
+              <li>
+                <strong>1. Flip Brush Contacts:</strong> Tap any contact to select it, then tap again (or press <em>Flip Contact</em> / <kbd>Space</kbd>) to rotate 90° clockwise.
+              </li>
+              <li>
+                <strong>2. Power Rotors &amp; Seals:</strong> Connect cyan direct current from the Energy Source through every Rotor to ignite the Central Seal.
+              </li>
+              <li>
+                <strong>3. 5-Action Gravity Shift:</strong> Every 5th successful action rotates gravity 90° clockwise (DOWN → LEFT → UP → RIGHT), sliding copper bridge blocks along their rails.
+              </li>
+              <li>
+                <strong>4. Repel Marginalia Ink:</strong> Power emerald Purifier nodes or tap an Ink Wraith directly to banish it before ink contamination hits 100%.
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Settings Screen -->
+        <section id="screen-settings" class="screen-layer overlay-screen" hidden aria-label="Audio and Accessibility Settings">
+          <div class="panel-card">
+            <header class="panel-header">
+              <h2>Settings</h2>
+              <button type="button" class="close-btn" data-pop-screen aria-label="Close Settings">Done</button>
+            </header>
+            <div class="settings-form">
+              <label class="slider-field">
+                <span>Master Volume</span>
+                <input type="range" id="vol-master" min="0" max="100" value="80" />
+              </label>
+              <label class="slider-field">
+                <span>Ambient Music</span>
+                <input type="range" id="vol-music" min="0" max="100" value="45" />
+              </label>
+              <label class="slider-field">
+                <span>Mechanical &amp; Arc SFX</span>
+                <input type="range" id="vol-sfx" min="0" max="100" value="75" />
+              </label>
+              <label class="toggle-field">
+                <span>Reduced Motion Effects</span>
+                <input type="checkbox" id="opt-reduced-motion" />
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- Leaderboard Screen -->
+        <section id="screen-leaderboard" class="screen-layer overlay-screen" hidden aria-label="Chronicle Rankings">
+          <div class="panel-card">
+            <header class="panel-header">
+              <h2>Chronicle Rankings</h2>
+              <button type="button" class="close-btn" data-pop-screen aria-label="Close Rankings">Close</button>
+            </header>
+            <div class="leaderboard-list" id="leaderboard-list">
+              <p class="muted-note">Loading sanctuary records...</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Pause Overlay -->
+        <section id="screen-pause" class="screen-layer modal-screen" hidden aria-label="Game Paused">
+          <div class="modal-card">
+            <h2>Chronicle Paused</h2>
+            <p class="muted-note">The clockwork mechanism awaits your command.</p>
+            <div class="modal-actions">
+              <button type="button" id="btn-pause-resume" class="menu-btn menu-btn-primary">Resume</button>
+              <button type="button" id="btn-pause-restart" class="menu-btn">Restart Chapter</button>
+              <button type="button" id="btn-pause-settings" class="menu-btn">Settings</button>
+              <button type="button" id="btn-pause-menu" class="menu-btn">Return to Menu</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Victory / Final Illumination Screen -->
+        <section id="screen-victory" class="screen-layer modal-screen" hidden aria-label="Chapter Restored">
+          <div class="modal-card victory-card">
+            <div class="stars-row" id="victory-stars" aria-label="Star Rating">★★★</div>
+            <h2 id="victory-heading">Chapter Restored</h2>
+            <p class="victory-subtitle" id="victory-subtitle">
+              The ancient seal resonates with steady current.
+            </p>
+            <dl class="stats-grid">
+              <div><dt>Score</dt><dd id="vic-score" class="tabular">0</dd></div>
+              <div><dt>Time</dt><dd id="vic-time" class="tabular">00:00</dd></div>
+              <div><dt>Actions</dt><dd id="vic-actions" class="tabular">0</dd></div>
+              <div><dt>Ink Risk</dt><dd id="vic-ink" class="tabular">0%</dd></div>
+            </dl>
+            <div id="victory-badges" class="badges-wrap"></div>
+            <div class="modal-actions">
+              <button type="button" id="btn-vic-next" class="menu-btn menu-btn-primary">Next Chapter</button>
+              <button type="button" id="btn-vic-replay" class="menu-btn">Replay Chapter</button>
+              <button type="button" id="btn-vic-levels" class="menu-btn">Chapter Select</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Game Over Screen -->
+        <section id="screen-gameover" class="screen-layer modal-screen" hidden aria-label="Manuscript Consumed">
+          <div class="modal-card gameover-card">
+            <h2>Ink Consumed the Page</h2>
+            <p class="muted-note">
+              Marginalia ink overwhelmed the commutator before the central seal could stabilize.
+            </p>
+            <div class="modal-actions">
+              <button type="button" id="btn-go-retry" class="menu-btn menu-btn-primary">Retry Chapter</button>
+              <button type="button" id="btn-go-levels" class="menu-btn">Chapter Select</button>
+              <button type="button" id="btn-go-menu" class="menu-btn">Main Menu</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Live Socket.IO Milestone Toast -->
+        <div id="realm-toast" class="realm-toast" role="status" aria-live="polite" hidden></div>
+      </div>
+    </main>
+  </body>
+</html>

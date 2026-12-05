@@ -1,0 +1,31 @@
+@media (max-width: 440px) {
+  .portrait-shell {
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .hud-chapter-badge,
+  .hud-timer,
+  .hud-pill {
+    font-size: 0.72rem;
+    padding: 5px 8px;
+  }
+
+  .ink-bar-track {
+    width: 50px;
+  }
+}
+
+@media (min-aspect-ratio: 10/16) and (max-height: 700px) {
+  .game-title {
+    font-size: 1.32rem;
+  }
+
+  .menu-manuscript-card {
+    padding: 16px 14px;
+  }
+}

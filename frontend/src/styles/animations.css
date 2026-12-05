@@ -1,0 +1,79 @@
+/* Sub-300ms GPU-only UI animations following review-animations standards. */
+
+.menu-btn,
+.action-btn,
+.icon-btn,
+.close-btn,
+.level-card {
+  transition: transform 140ms var(--ease-out), background-color 160ms ease,
+    border-color 160ms ease, opacity 160ms ease;
+}
+
+.menu-btn:active,
+.action-btn:active,
+.icon-btn:active,
+.close-btn:active,
+.level-card:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .menu-btn:hover,
+  .action-btn:hover,
+  .icon-btn:hover,
+  .close-btn:hover,
+  .level-card:hover {
+    transform: translateY(-1px);
+  }
+}
+
+.menu-manuscript-card,
+.panel-card,
+.modal-card {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  transition: opacity 240ms var(--ease-out), transform 240ms var(--ease-out);
+  @starting-style {
+    opacity: 0;
+    transform: scale(0.95) translateY(8px);
+  }
+}
+
+.hud-toast,
+.realm-toast {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  transition: opacity 320ms ease, transform 320ms var(--ease-out);
+  @starting-style {
+    opacity: 0;
+    transform: translate(-50%, 10px);
+  }
+}
+
+.ink-bar-fill {
+  transition: transform 200ms var(--ease-out), background-color 220ms ease;
+  transform-origin: left center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-btn,
+  .action-btn,
+  .icon-btn,
+  .close-btn,
+  .level-card,
+  .menu-manuscript-card,
+  .panel-card,
+  .modal-card,
+  .hud-toast,
+  .realm-toast {
+    transition: opacity 180ms ease, background-color 180ms ease;
+  }
+
+  .menu-btn:active,
+  .action-btn:active,
+  .icon-btn:active,
+  .close-btn:active,
+  .level-card:active {
+    transform: none;
+  }
+}

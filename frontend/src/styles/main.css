@@ -1,0 +1,105 @@
+:root {
+  /* Curated Illuminated Manuscript Palette */
+  --parchment: #E9D6AE;
+  --parchment-light: #FFF4D6;
+  --burgundy: #59171B;
+  --indigo: #292B58;
+  --indigo-deep: #151733;
+  --emerald: #24785D;
+  --gold: #C69A45;
+  --copper: #A9633C;
+  --cyan-energy: #55DDE0;
+  --electric-blue: #4B91FF;
+  --ink-black: #211A20;
+  --crimson: #B93242;
+  --burnt-orange: #D87943;
+
+  /* Typography */
+  --font-display: "Cinzel", Georgia, serif;
+  --font-ui: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  /* Emil Kowalski Motion Curves */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 30%, #24274f 0%, #121327 72%, #0c0d1a 100%);
+  color: var(--parchment-light);
+  font-family: var(--font-ui);
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--cyan-energy);
+  outline-offset: 2px;
+}
+
+.viewport-stage {
+  width: 100%;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+}
+
+.portrait-shell {
+  position: relative;
+  height: min(100dvh, calc(100vw * 16 / 9));
+  width: min(100vw, calc(100dvh * 9 / 16));
+  max-height: 960px;
+  max-width: 540px;
+  aspect-ratio: 9 / 16;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--indigo-deep);
+  box-shadow: 0 24px 70px rgba(8, 9, 20, 0.75), 0 0 0 1.5px rgba(198, 154, 69, 0.45);
+}
+
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.screen-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+}
+
+.screen-layer[hidden] {
+  display: none;
+}
+
+.icon-svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}

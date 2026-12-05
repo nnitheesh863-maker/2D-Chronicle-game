@@ -1,0 +1,10 @@
+{
+  "name": "chronicle-commutator-frontend",
+  "version": "1.0.0",
+  "description": "G1665: Chronicle Commutator HTML5 Canvas 2D Adventure Puzzle Frontend",
+  "type": "module",
+  "scripts": {
+    "dev": "npx serve . -l 5173",
+    "test": "node tests/verify-game.mjs"
+  }
+}

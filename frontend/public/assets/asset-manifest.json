@@ -1,0 +1,51 @@
+{
+  "game": "G1665: Chronicle Commutator",
+  "version": "1.0.0",
+  "logicalResolution": "540x960",
+  "aspectRatio": "9:16",
+  "assets": [
+    {
+      "id": "manuscript_crest_svg",
+      "kind": "vector_svg",
+      "role": "Title seal crest and favicon",
+      "source": "authored_original",
+      "license": "project-owned",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "parchment_procedural_textures",
+      "kind": "canvas_offscreen_cache",
+      "role": "5 chapter illuminated parchment backdrops",
+      "dimensions": "540x960",
+      "source": "authored_original",
+      "license": "project-owned",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "chronicle_tinkerer_rig",
+      "kind": "vector_canvas_character",
+      "role": "Player automaton scribe with bevelled brass helm & tuning key",
+      "pivot": "bottom-center",
+      "source": "authored_original",
+      "license": "project-owned",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "marginalia_ink_wraith",
+      "kind": "vector_canvas_hazard",
+      "role": "AI-driven ink hazard sprite with sculpted drop silhouette",
+      "pivot": "center",
+      "source": "authored_original",
+      "license": "project-owned",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "commutator_mechanical_kit",
+      "kind": "vector_canvas_kit",
+      "role": "BrushContacts, Copper Gears, Rotors, GravityBlocks, Seals",
+      "source": "authored_original",
+      "license": "project-owned",
+      "technical_checks_passed": true
+    }
+  ]
+}
