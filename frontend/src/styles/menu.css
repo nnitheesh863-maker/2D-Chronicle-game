@@ -1,3 +1,120 @@
+.loading-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: radial-gradient(circle at 50% 36%, #2C3069 0%, #17193B 60%, #0D0E22 100%);
+  z-index: 40;
+}
+
+.loading-stage {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.loading-3d-canvas {
+  width: 100%;
+  height: 360px;
+  display: block;
+}
+
+.loading-copy {
+  width: 100%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.loading-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--parchment-light);
+  letter-spacing: 0.04em;
+}
+
+.loading-status {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--cyan-energy);
+}
+
+.loading-bar-track {
+  width: 82%;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(15, 16, 34, 0.85);
+  border: 1.5px solid rgba(212, 166, 74, 0.65);
+  overflow: hidden;
+}
+
+.loading-bar-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--cyan-energy), var(--electric-blue), var(--gold), var(--emerald-bright));
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.loading-pct {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--parchment);
+}
+
+.arrow-flow-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 10px 8px;
+  border-radius: 12px;
+  background: rgba(18, 20, 46, 0.85);
+  border: 1px solid rgba(212, 166, 74, 0.45);
+}
+
+.flow-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.72rem;
+  color: var(--parchment);
+}
+
+.flow-badge {
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.74rem;
+  color: var(--ink-black);
+}
+
+.flow-badge.cyan {
+  background: var(--cyan-energy);
+}
+
+.flow-badge.gold {
+  background: var(--gold);
+}
+
+.flow-badge.emerald {
+  background: var(--emerald-bright);
+}
+
+.flow-arrow {
+  width: 24px;
+  height: 14px;
+  color: var(--parchment-light);
+  flex-shrink: 0;
+}
+
 .menu-screen {
   display: flex;
   align-items: center;
