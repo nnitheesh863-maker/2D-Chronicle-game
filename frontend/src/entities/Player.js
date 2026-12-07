@@ -1,8 +1,7 @@
 import { stepSpring } from "../engine/Physics.js";
 
-// The Chronicle Tinkerer — an expressive, sharply silhouetted illuminated-manuscript
-// automaton apprentice with bevelled brass pauldrons, emerald/indigo cloak, and tuning key.
-// Moves smoothly to the selected commutator contact and strikes sparks on flips.
+// The Chronicle Tinkerer — sharply silhouetted 3D-shaded manuscript automaton
+// with layered sapphire cloak, emerald mantle, bevelled brass helm, and tuning key.
 
 export class Player {
   constructor(x = 270, y = 700) {
@@ -11,7 +10,7 @@ export class Player {
     this.targetX = x;
     this.targetY = y;
     this.facing = 1;
-    this.actionAnim = 0; // 0..1 key strike animation
+    this.actionAnim = 0;
     this.idlePhase = 0;
   }
 
@@ -44,15 +43,19 @@ export class Player {
     ctx.save();
     ctx.translate(x, y);
 
-    // Ground shadow
-    ctx.fillStyle = "rgba(33, 26, 32, 0.35)";
+    // 3D ground shadow
+    ctx.fillStyle = "rgba(15, 16, 34, 0.4)";
     ctx.beginPath();
-    ctx.ellipse(0, 22, 15, 5, 0, 0, Math.PI * 2);
+    ctx.ellipse(2, 23, 15, 5.5, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    // Sculpted indigo-and-emerald cloak silhouette
-    ctx.fillStyle = "#292B58";
-    ctx.strokeStyle = "#C69A45";
+    // 3D shaded sapphire-indigo cloak silhouette
+    const cloakGrad = ctx.createLinearGradient(-14, -14, 14, 18);
+    cloakGrad.addColorStop(0, "#434994");
+    cloakGrad.addColorStop(0.55, "#292B58");
+    cloakGrad.addColorStop(1, "#141634");
+    ctx.fillStyle = cloakGrad;
+    ctx.strokeStyle = "#E3B857";
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(0, -14);
@@ -63,8 +66,11 @@ export class Player {
     ctx.fill();
     ctx.stroke();
 
-    // Emerald mantle trim
-    ctx.fillStyle = "#24785D";
+    // Emerald mantle with specular edge
+    const mantleGrad = ctx.createLinearGradient(-12, -4, 12, 10);
+    mantleGrad.addColorStop(0, "#34D399");
+    mantleGrad.addColorStop(1, "#175943");
+    ctx.fillStyle = mantleGrad;
     ctx.beginPath();
     ctx.moveTo(-10, -4);
     ctx.quadraticCurveTo(0, 4, 10, -4);
@@ -73,27 +79,35 @@ export class Player {
     ctx.closePath();
     ctx.fill();
 
-    // Beveled brass hood / automaton helm
-    ctx.fillStyle = "#A9633C";
+    // Beveled 3D brass automaton helm
+    const helmGrad = ctx.createRadialGradient(-3, -17, 1.5, 0, -14, 10);
+    helmGrad.addColorStop(0, "#FFF4D6");
+    helmGrad.addColorStop(0.45, "#C87544");
+    helmGrad.addColorStop(1, "#5C2F18");
+    ctx.fillStyle = helmGrad;
     ctx.strokeStyle = "#FFF4D6";
     ctx.lineWidth = 1.4;
     ctx.beginPath();
-    ctx.arc(0, -14, 9.5, 0, Math.PI * 2);
+    ctx.arc(0, -14, 9.8, 0, Math.PI * 2);
     ctx.fill();
     ctx.stroke();
 
-    // Glowing cyan visor lens
+    // Glowing cyan lens eye
     ctx.fillStyle = "#55DDE0";
     ctx.beginPath();
-    ctx.arc(this.facing * 3.2, -14, 3.2, 0, Math.PI * 2);
+    ctx.arc(this.facing * 3.4, -14, 3.2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#FFFFFF";
+    ctx.beginPath();
+    ctx.arc(this.facing * 3.8 - 0.8, -14.8, 1.1, 0, Math.PI * 2);
     ctx.fill();
 
-    // Brass tuning key staff in hand
+    // Articulated brass tuning key staff
     ctx.save();
     ctx.translate(this.facing * 12, -2);
     ctx.rotate(strikeRot);
-    ctx.strokeStyle = "#C69A45";
-    ctx.lineWidth = 3;
+    ctx.strokeStyle = "#E3B857";
+    ctx.lineWidth = 3.2;
     ctx.lineCap = "round";
     ctx.beginPath();
     ctx.moveTo(0, 12);
@@ -101,9 +115,9 @@ export class Player {
     ctx.stroke();
 
     ctx.strokeStyle = "#55DDE0";
-    ctx.lineWidth = 2;
+    ctx.lineWidth = 2.2;
     ctx.beginPath();
-    ctx.arc(0, -16, 4.5, 0, Math.PI * 2);
+    ctx.arc(0, -16, 4.6, 0, Math.PI * 2);
     ctx.stroke();
     ctx.restore();
 
