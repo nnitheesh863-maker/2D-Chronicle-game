@@ -1,17 +1,20 @@
 :root {
-  /* Curated Illuminated Manuscript Palette */
+  /* Curated Vibrant Illuminated Manuscript Palette */
   --parchment: #E9D6AE;
   --parchment-light: #FFF4D6;
   --burgundy: #59171B;
   --indigo: #292B58;
-  --indigo-deep: #151733;
+  --indigo-deep: #12142E;
   --emerald: #24785D;
-  --gold: #C69A45;
-  --copper: #A9633C;
+  --emerald-bright: #34D399;
+  --gold: #D4A64A;
+  --copper: #C06C3E;
   --cyan-energy: #55DDE0;
   --electric-blue: #4B91FF;
+  --violet-prism: #A855F7;
   --ink-black: #211A20;
   --crimson: #B93242;
+  --coral-glow: #FB7185;
   --burnt-orange: #D87943;
 
   /* Typography */
