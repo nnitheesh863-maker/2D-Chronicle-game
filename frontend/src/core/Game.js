@@ -16,6 +16,7 @@ import { InputManager } from "./InputManager.js";
 import { AudioManager } from "./AudioManager.js";
 import { Player } from "../entities/Player.js";
 import { hudEvents } from "../ui/hudEvents.js";
+import { TutorialGuide } from "../ui/TutorialGuide.js";
 
 export class Game {
   constructor(canvas) {
@@ -35,6 +36,7 @@ export class Game {
     this.ink = new InkSystem(BOARD_LAYOUT);
     this.particles = new ParticleSystem();
     this.animations = new AnimationSystem();
+    this.tutorialGuide = new TutorialGuide();
 
     this.board = null;
     this.player = null;
@@ -263,8 +265,13 @@ export class Game {
     this.state.transition(GAME_STATES.MAIN_MENU);
   }
 
-  startLevel(levelNumber) {
+  startLevel(levelNumber, { guided = levelNumber === 1 } = {}) {
     this.currentLevel = levelNumber;
+    if (guided && levelNumber === 1) {
+      this.tutorialGuide.enable();
+    } else {
+      this.tutorialGuide.disable();
+    }
     this.board = this.levelManager.buildBoard(levelNumber, BOARD_LAYOUT);
     this.collision.setGrid(this.board.walls);
     this.gravity.reset(this.board.config.initialGravityIndex || 0);
@@ -368,6 +375,7 @@ export class Game {
     }
 
     this.ink.update(dt, this.board, this.particles, this.audio);
+    this.tutorialGuide.update(dt);
     this.particles.emitAmbientDust(BOARD_LAYOUT, dt);
     this.particles.update(dt, this.gravity.vector);
 
@@ -462,6 +470,8 @@ export class Game {
       particleSystem: this.particles,
       animSystem: this.animations,
       camera: this.camera,
+      tutorialGuide: this.tutorialGuide,
+      selectedContactId: this.commutator.selectedId,
       finaleProgress,
     });
   }
