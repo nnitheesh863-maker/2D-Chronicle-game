@@ -1,5 +1,7 @@
 import { PORT_OFFSETS } from "../engine/ElectricalSystem.js";
 
+// 3D multi-tiered golden & crimson Chronicle Seal with celestial star bezel.
+
 export class Seal {
   constructor(config, layout) {
     this.id = config.id;
@@ -15,7 +17,7 @@ export class Seal {
     this.powered = false;
     this.contaminated = false;
     this.activated = false;
-    this.activationAnim = 0; // 0 .. 1
+    this.activationAnim = 0;
     this.spinAngle = 0;
 
     this.centerX = layout.x + (this.col + 0.5) * layout.cellSize;
@@ -58,26 +60,32 @@ export class Seal {
     ctx.save();
     ctx.translate(x, y);
 
+    // 3D drop shadow
+    ctx.fillStyle = "rgba(15, 16, 34, 0.42)";
+    ctx.beginPath();
+    ctx.arc(3, 5, cellSize * 0.41, 0, Math.PI * 2);
+    ctx.fill();
+
     // Conductive leads
     for (const port of this.ports) {
       const { dc, dr } = PORT_OFFSETS[port];
       ctx.beginPath();
       ctx.moveTo(0, 0);
       ctx.lineTo(dc * half, dr * half);
-      ctx.strokeStyle = "#211A20";
-      ctx.lineWidth = 11;
+      ctx.strokeStyle = "#1A1520";
+      ctx.lineWidth = 11.5;
       ctx.stroke();
       ctx.strokeStyle = this.activated ? "#FFF4D6" : this.powered ? "#55DDE0" : "#C69A45";
-      ctx.lineWidth = 6;
+      ctx.lineWidth = 6.5;
       ctx.stroke();
     }
 
-    // Golden illumination aura when activated
+    // Golden illumination bloom when activated
     if (this.activationAnim > 0) {
-      const glowR = cellSize * (0.48 + 0.16 * this.activationAnim);
+      const glowR = cellSize * (0.5 + 0.18 * this.activationAnim);
       const grad = ctx.createRadialGradient(0, 0, 4, 0, 0, glowR);
-      grad.addColorStop(0, "rgba(255, 244, 214, 0.95)");
-      grad.addColorStop(0.55, "rgba(198, 154, 69, 0.65)");
+      grad.addColorStop(0, "rgba(255, 244, 214, 0.96)");
+      grad.addColorStop(0.5, "rgba(251, 191, 36, 0.65)");
       grad.addColorStop(1, "rgba(198, 154, 69, 0)");
       ctx.fillStyle = grad;
       ctx.beginPath();
@@ -85,16 +93,24 @@ export class Seal {
       ctx.fill();
     }
 
-    // Outer rotating rune ring
+    // Outer 3D stepped 8-point celestial star bezel
     ctx.save();
     ctx.rotate(this.spinAngle);
-    ctx.fillStyle = this.activated ? "#59171B" : "#292B58";
-    ctx.strokeStyle = this.activated ? "#FFF4D6" : "#C69A45";
+    const starGrad = ctx.createRadialGradient(-6, -6, 3, 0, 0, cellSize * 0.42);
+    if (this.activated) {
+      starGrad.addColorStop(0, "#A82E38");
+      starGrad.addColorStop(1, "#450E13");
+    } else {
+      starGrad.addColorStop(0, "#3C4082");
+      starGrad.addColorStop(1, "#181A38");
+    }
+    ctx.fillStyle = starGrad;
+    ctx.strokeStyle = this.activated ? "#FFF4D6" : "#E3B857";
     ctx.lineWidth = 2.6;
     ctx.beginPath();
     for (let i = 0; i < 8; i += 1) {
       const a = (i * Math.PI) / 4;
-      const r = i % 2 === 0 ? cellSize * 0.42 : cellSize * 0.34;
+      const r = i % 2 === 0 ? cellSize * 0.43 : cellSize * 0.34;
       if (i === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
       else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
     }
@@ -103,8 +119,20 @@ export class Seal {
     ctx.stroke();
     ctx.restore();
 
-    // Inner medallion
-    ctx.fillStyle = this.activated ? "#C69A45" : this.powered ? "#4B91FF" : "#1F223A";
+    // Inner raised medallion dome
+    const medGrad = ctx.createRadialGradient(-4, -4, 2, 0, 0, cellSize * 0.22);
+    if (this.activated) {
+      medGrad.addColorStop(0, "#FFF4D6");
+      medGrad.addColorStop(0.6, "#FBBF24");
+      medGrad.addColorStop(1, "#92400E");
+    } else if (this.powered) {
+      medGrad.addColorStop(0, "#93C5FD");
+      medGrad.addColorStop(1, "#1D4ED8");
+    } else {
+      medGrad.addColorStop(0, "#31366B");
+      medGrad.addColorStop(1, "#161830");
+    }
+    ctx.fillStyle = medGrad;
     ctx.beginPath();
     ctx.arc(0, 0, cellSize * 0.22, 0, Math.PI * 2);
     ctx.fill();
@@ -114,7 +142,7 @@ export class Seal {
 
     // Crisp numeral glyph
     ctx.fillStyle = this.activated ? "#211A20" : "#FFF4D6";
-    ctx.font = "700 13px 'Cinzel', Georgia, serif";
+    ctx.font = "800 13px 'Cinzel', Georgia, serif";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillText(this.label, 0, 1);
