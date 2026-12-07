@@ -1,9 +1,17 @@
 {
   "game": "G1665: Chronicle Commutator",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "logicalResolution": "540x960",
   "aspectRatio": "9:16",
   "assets": [
+    {
+      "id": "loading_astrolabe_3d",
+      "kind": "webgl_threejs_with_3d_fallback",
+      "role": "3D metallic astrolabe gimbal rings, faceted cyan prism core, and orbiting shards",
+      "source": "authored_original",
+      "license": "project-owned",
+      "technical_checks_passed": true
+    },
     {
       "id": "manuscript_crest_svg",
       "kind": "vector_svg",
@@ -23,8 +31,8 @@
     },
     {
       "id": "chronicle_tinkerer_rig",
-      "kind": "vector_canvas_character",
-      "role": "Player automaton scribe with bevelled brass helm & tuning key",
+      "kind": "vector_canvas_character_3d_lit",
+      "role": "Player automaton scribe with 3D bevelled brass helm & tuning key",
       "pivot": "bottom-center",
       "source": "authored_original",
       "license": "project-owned",
@@ -32,7 +40,7 @@
     },
     {
       "id": "marginalia_ink_wraith",
-      "kind": "vector_canvas_hazard",
+      "kind": "vector_canvas_hazard_3d_lit",
       "role": "AI-driven ink hazard sprite with sculpted drop silhouette",
       "pivot": "center",
       "source": "authored_original",
@@ -41,8 +49,16 @@
     },
     {
       "id": "commutator_mechanical_kit",
-      "kind": "vector_canvas_kit",
-      "role": "BrushContacts, Copper Gears, Rotors, GravityBlocks, Seals",
+      "kind": "vector_canvas_kit_3d_lit",
+      "role": "3D-shaded BrushContacts, Copper Gears, Rotors, GravityBlocks, Seals",
+      "source": "authored_original",
+      "license": "project-owned",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "tutorial_arrow_overlay",
+      "kind": "vector_canvas_guide",
+      "role": "Animated arrow coach for Chapter 1 and How-to-Play walkthrough",
       "source": "authored_original",
       "license": "project-owned",
       "technical_checks_passed": true

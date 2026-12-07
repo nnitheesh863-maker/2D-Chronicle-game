@@ -1,5 +1,6 @@
 import { Game } from "./core/Game.js";
 import { GAME_STATES } from "./core/GameState.js";
+import { LoadingScene3D } from "./core/LoadingScene3D.js";
 import { ApiService } from "./services/ApiService.js";
 import { ProgressService } from "./services/ProgressService.js";
 import { SocketService } from "./services/SocketService.js";
@@ -34,10 +35,10 @@ async function bootstrap() {
     mainMenu.setMutedLabel(nextMuted);
   };
 
-  const launchLevel = (levelNum) => {
+  const launchLevel = (levelNum, opts = {}) => {
     game.audio.unlock();
     stack.replaceRoot(hudEl, "#btn-hud-flip");
-    game.startLevel(levelNum);
+    game.startLevel(levelNum, opts);
   };
 
   const mainMenu = new MainMenu({
@@ -117,9 +118,12 @@ async function bootstrap() {
     },
   });
 
-  // Pop-screen buttons
+  // Pop-screen buttons & arrow-guided practice launcher
   document.querySelectorAll("[data-pop-screen]").forEach((btn) => {
     btn.addEventListener("click", () => stack.pop());
+  });
+  document.getElementById("btn-guided-tutorial")?.addEventListener("click", () => {
+    launchLevel(1, { guided: true });
   });
 
   // Sync GameState -> ScreenStack cleanly
@@ -160,13 +164,43 @@ async function bootstrap() {
   game.audio.setMuted(Boolean(savedSettings.muted));
   mainMenu.setMutedLabel(Boolean(savedSettings.muted));
 
-  game.start();
-  stack.replaceRoot(mainMenu.el, "#btn-play");
+  // 3D Astrolabe Loading Page sequence while syncing backend & Socket/REST pulse
+  const loadingScreenEl = document.getElementById("screen-loading");
+  const loadingCanvasEl = document.getElementById("loading-3d-canvas");
+  const loadingStatusEl = document.getElementById("loading-status-text");
+  const loadingBarFillEl = document.getElementById("loading-bar-fill");
+  const loadingBarWrapEl = document.getElementById("loading-bar-wrap");
+  const loadingPctEl = document.getElementById("loading-pct");
 
-  // Non-blocking backend + Socket.IO/REST initialization
-  progressService.syncInitialSession().then((healthInfo) => {
+  const loading3D = new LoadingScene3D(loadingCanvasEl);
+  stack.replaceRoot(loadingScreenEl);
+  loading3D.start();
+
+  const setLoadStep = (pct, label) => {
+    loading3D.setProgress(pct / 100);
+    loadingBarFillEl.style.transform = `scaleX(${pct / 100})`;
+    loadingBarWrapEl.setAttribute("aria-valuenow", String(pct));
+    loadingPctEl.textContent = `${pct}%`;
+    loadingStatusEl.textContent = label;
+  };
+
+  setLoadStep(25, "Awakening Manuscript Folios...");
+  await game.assetManager.loadManifest();
+  setLoadStep(55, "Calibrating Copper Commutators...");
+
+  const sessionPromise = progressService.syncInitialSession().then((healthInfo) => {
     socketService.connect(healthInfo);
   });
+
+  await new Promise((r) => setTimeout(r, 420));
+  setLoadStep(85, "Aligning 3D Gravity Gimbal...");
+  await Promise.race([sessionPromise, new Promise((r) => setTimeout(r, 600))]);
+  setLoadStep(100, "Igniting Direct-Current Seals...");
+  await new Promise((r) => setTimeout(r, 260));
+
+  loading3D.stop();
+  game.start();
+  stack.replaceRoot(mainMenu.el, "#btn-play");
 }
 
 window.addEventListener("DOMContentLoaded", bootstrap);
