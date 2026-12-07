@@ -139,6 +139,7 @@ async function bootstrap() {
 
   hudEvents.on("game:victory", async (summary) => {
     const saved = await progressService.recordLevelCompletion(summary);
+    mainMenu.updateProgress(saved.progress);
     victoryScreen.populate({
       ...summary,
       score: saved.score,
@@ -163,6 +164,7 @@ async function bootstrap() {
   });
   game.audio.setMuted(Boolean(savedSettings.muted));
   mainMenu.setMutedLabel(Boolean(savedSettings.muted));
+  mainMenu.updateProgress(progressService.progress);
 
   // 3D Astrolabe Loading Page sequence while syncing backend & Socket/REST pulse
   const loadingScreenEl = document.getElementById("screen-loading");
@@ -189,6 +191,7 @@ async function bootstrap() {
   setLoadStep(55, "Calibrating Copper Commutators...");
 
   const sessionPromise = progressService.syncInitialSession().then((healthInfo) => {
+    mainMenu.updateProgress(progressService.progress);
     socketService.connect(healthInfo);
   });
 

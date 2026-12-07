@@ -6,6 +6,8 @@ export class MainMenu {
     this.soundBtn = document.getElementById("btn-menu-sound");
     this.realmDot = document.getElementById("realm-dot");
     this.realmText = document.getElementById("realm-status-text");
+    this.progressPill = document.getElementById("menu-progress-pill");
+    this.levelsBtn = document.getElementById("btn-levels");
     this.realmToastEl = document.getElementById("realm-toast");
     this._realmToastTimer = null;
 
@@ -37,5 +39,22 @@ export class MainMenu {
 
   setMutedLabel(muted) {
     this.soundBtn.textContent = muted ? "Sound: Off" : "Sound: On";
+  }
+
+  updateProgress(progress) {
+    const levelsMap = progress?.levels || {};
+    let completedCount = 0;
+    let totalStars = 0;
+    for (let lvl = 1; lvl <= 5; lvl += 1) {
+      const entry = levelsMap[String(lvl)];
+      if (entry?.completed) completedCount += 1;
+      totalStars += Number(entry?.bestStars) || 0;
+    }
+    if (this.progressPill) {
+      this.progressPill.textContent = `Completed: ${completedCount} / 5 Chapters · ★ ${totalStars} / 15`;
+    }
+    if (this.levelsBtn) {
+      this.levelsBtn.textContent = `Chapters (${completedCount}/5 Completed)`;
+    }
   }
 }
