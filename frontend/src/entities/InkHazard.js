@@ -1,4 +1,4 @@
-// Marginalia Ink Wraith hazard entity controlled by InkSystem (FSM + A* + Priority Steering).
+// 3D-lit Marginalia Ink Wraith hazard entity driven by InkSystem (FSM + A* + Steering).
 
 export class InkHazard {
   constructor(config, layout) {
@@ -12,7 +12,6 @@ export class InkHazard {
     this.speed = config.speed || 46;
     this.radius = 16;
 
-    // AI state & blackboard
     this.state = "CREEPING";
     this.stateTime = 0;
     this.sensorTimer = 0;
@@ -63,7 +62,6 @@ export class InkHazard {
 
   render(ctx) {
     if (this.state === "DISPERSED") {
-      // Subtle ghostly ink puddle waiting to reform
       ctx.save();
       ctx.globalAlpha = 0.25;
       ctx.fillStyle = "#211A20";
@@ -77,20 +75,30 @@ export class InkHazard {
     ctx.save();
     ctx.translate(this.x, this.y);
 
-    // Outer crimson danger rim when targeting or contaminating
+    // 3D cast ground shadow
+    ctx.fillStyle = "rgba(15, 16, 34, 0.38)";
+    ctx.beginPath();
+    ctx.ellipse(2, 16, 13, 5, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Danger aura ring when locking onto a contact
     if (this.state === "TARGETING" || this.state === "CONTAMINATING") {
-      ctx.strokeStyle = this.state === "CONTAMINATING" ? "#B93242" : "#D87943";
-      ctx.lineWidth = 2;
+      ctx.strokeStyle = this.state === "CONTAMINATING" ? "#FB7185" : "#F97316";
+      ctx.lineWidth = 2.2;
       ctx.beginPath();
       ctx.arc(0, 0, 21 + Math.sin(this.wobblePhase * 2) * 2, 0, Math.PI * 2);
       ctx.stroke();
     }
 
-    // Crisp sculpted ink-cloak silhouette (curved gothic drop + horn tips)
+    // Sculpted obsidian-violet ink spirit cloak with crimson rim
     const bob = Math.sin(this.wobblePhase) * 2.2;
-    ctx.fillStyle = "#211A20";
-    ctx.strokeStyle = "#B93242";
-    ctx.lineWidth = 1.8;
+    const bodyGrad = ctx.createRadialGradient(-3, -6 + bob, 2, 0, 0, 18);
+    bodyGrad.addColorStop(0, "#4C1D4B");
+    bodyGrad.addColorStop(0.55, "#211A20");
+    bodyGrad.addColorStop(1, "#0D0A0E");
+    ctx.fillStyle = bodyGrad;
+    ctx.strokeStyle = "#FB7185";
+    ctx.lineWidth = 1.9;
 
     ctx.beginPath();
     ctx.moveTo(0, -17 + bob);
@@ -102,11 +110,16 @@ export class InkHazard {
     ctx.fill();
     ctx.stroke();
 
-    // Glowing crimson eyes
+    // Glowing crimson/coral eyes
     ctx.fillStyle = "#FB7185";
     ctx.beginPath();
-    ctx.arc(-4.5, -4 + bob, 2.3, 0, Math.PI * 2);
-    ctx.arc(4.5, -4 + bob, 2.3, 0, Math.PI * 2);
+    ctx.arc(-4.5, -4 + bob, 2.5, 0, Math.PI * 2);
+    ctx.arc(4.5, -4 + bob, 2.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#FFF4D6";
+    ctx.beginPath();
+    ctx.arc(-4.5, -4.5 + bob, 0.9, 0, Math.PI * 2);
+    ctx.arc(4.5, -4.5 + bob, 0.9, 0, Math.PI * 2);
     ctx.fill();
 
     ctx.restore();
