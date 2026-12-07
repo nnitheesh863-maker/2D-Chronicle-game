@@ -1,13 +1,16 @@
 import { rotatePorts, PORT_OFFSETS } from "../engine/ElectricalSystem.js";
 import { stepSpring } from "../engine/Physics.js";
 
+// 3D-shaded mechanical brush contact with metallic bevel gradients,
+// directional cast shadow, glowing cyan plasma arc, and selection halo.
+
 export class BrushContact {
   constructor(config, layout) {
     this.id = config.id;
     this.type = "contact";
     this.col = config.col;
     this.row = config.row;
-    this.basePorts = config.basePorts || [0, 2]; // e.g. [0,2] straight, [0,1] elbow, [0,1,2] tee
+    this.basePorts = config.basePorts || [0, 2];
     this.orientation = config.orientation ?? 0;
     this.locked = Boolean(config.locked);
     this.linkedContactId = config.linkedContactId || null;
@@ -57,40 +60,59 @@ export class BrushContact {
     const x = this.centerX;
     const y = this.centerY;
     const armLen = cellSize * 0.48;
+    const diskR = cellSize * 0.36;
 
     ctx.save();
     ctx.translate(x, y);
 
-    // Selection halo
+    // 3D directional cast shadow
+    ctx.fillStyle = "rgba(15, 16, 34, 0.38)";
+    ctx.beginPath();
+    ctx.arc(3, 5, diskR + 1, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Animated selection beacon
     if (this.selected) {
       const haloR = cellSize * 0.46 + Math.sin(this.pulsePhase * 2) * 2;
       ctx.strokeStyle = "#FFF4D6";
-      ctx.lineWidth = 2.5;
-      ctx.setLineDash([6, 4]);
+      ctx.lineWidth = 2.6;
+      ctx.setLineDash([7, 4]);
       ctx.beginPath();
       ctx.arc(0, 0, haloR, 0, Math.PI * 2);
       ctx.stroke();
       ctx.setLineDash([]);
     }
 
-    // Porcelain / brass commutator housing with crisp bevel edge
-    ctx.fillStyle = this.locked ? "#3B3238" : "#292B58";
+    // 3D cylindrical porcelain & sapphire commutator pedestal
+    const baseGrad = ctx.createRadialGradient(-diskR * 0.35, -diskR * 0.35, 3, 0, 0, diskR);
+    if (this.locked) {
+      baseGrad.addColorStop(0, "#64748B");
+      baseGrad.addColorStop(1, "#1E293B");
+    } else if (this.powered) {
+      baseGrad.addColorStop(0, "#434A94");
+      baseGrad.addColorStop(0.65, "#292B58");
+      baseGrad.addColorStop(1, "#141634");
+    } else {
+      baseGrad.addColorStop(0, "#3A3E7A");
+      baseGrad.addColorStop(1, "#1B1D3B");
+    }
+    ctx.fillStyle = baseGrad;
     ctx.beginPath();
-    ctx.arc(0, 0, cellSize * 0.36, 0, Math.PI * 2);
+    ctx.arc(0, 0, diskR, 0, Math.PI * 2);
     ctx.fill();
 
-    ctx.strokeStyle = this.powered ? "#55DDE0" : "#C69A45";
-    ctx.lineWidth = 2.2;
+    ctx.strokeStyle = this.powered ? "#55DDE0" : "#E3B857";
+    ctx.lineWidth = 2.4;
     ctx.stroke();
 
-    // Inner bevel ring
-    ctx.strokeStyle = "rgba(255, 244, 214, 0.25)";
-    ctx.lineWidth = 1;
+    // Top-left specular bevel highlight
+    ctx.strokeStyle = "rgba(255, 244, 214, 0.45)";
+    ctx.lineWidth = 1.4;
     ctx.beginPath();
-    ctx.arc(0, 0, cellSize * 0.31, 0, Math.PI * 2);
+    ctx.arc(0, 0, diskR - 3, Math.PI * 0.9, Math.PI * 1.65);
     ctx.stroke();
 
-    // Rotate brush arms smoothly via spring angle
+    // Rotating 3D copper/plasma brush arms
     ctx.save();
     ctx.rotate(this.angleSpring.value);
 
@@ -102,17 +124,22 @@ export class BrushContact {
       ctx.lineTo(dc * armLen, dr * armLen);
       ctx.lineCap = "round";
 
-      // Copper trace outer edge
-      ctx.strokeStyle = "#211A20";
-      ctx.lineWidth = 13;
+      ctx.strokeStyle = "#171219";
+      ctx.lineWidth = 14;
       ctx.stroke();
 
-      // Brushed copper / energized core
-      ctx.strokeStyle = this.contaminated
-        ? "#47353D"
-        : this.powered
-          ? "#55DDE0"
-          : "#C69A45";
+      const armGrad = ctx.createLinearGradient(0, -6, dc * armLen, dr * armLen + 6);
+      if (this.contaminated) {
+        armGrad.addColorStop(0, "#523D46");
+        armGrad.addColorStop(1, "#2A1F24");
+      } else if (this.powered) {
+        armGrad.addColorStop(0, "#55DDE0");
+        armGrad.addColorStop(1, "#4B91FF");
+      } else {
+        armGrad.addColorStop(0, "#FBBF24");
+        armGrad.addColorStop(1, "#A9633C");
+      }
+      ctx.strokeStyle = armGrad;
       ctx.lineWidth = 8.5;
       ctx.stroke();
 
@@ -124,32 +151,36 @@ export class BrushContact {
       ctx.restore();
     }
 
-    // Center pivot pin
-    ctx.fillStyle = this.locked ? "#94A3B8" : "#A9633C";
+    // Raised 3D brass dome pivot
+    const hubGrad = ctx.createRadialGradient(-2.5, -2.5, 1, 0, 0, 9.5);
+    hubGrad.addColorStop(0, "#FFF4D6");
+    hubGrad.addColorStop(0.45, this.locked ? "#94A3B8" : "#D49B42");
+    hubGrad.addColorStop(1, "#6E3D22");
+    ctx.fillStyle = hubGrad;
     ctx.beginPath();
-    ctx.arc(0, 0, 8.5, 0, Math.PI * 2);
+    ctx.arc(0, 0, 9, 0, Math.PI * 2);
     ctx.fill();
-    ctx.strokeStyle = "#FFF4D6";
-    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = "#211A20";
+    ctx.lineWidth = 1.4;
     ctx.stroke();
 
     ctx.restore();
 
-    // Linked commutator badge
+    // Linked commutator jewel indicator
     if (this.linkedContactId || this.ringGroup) {
-      ctx.fillStyle = "#C69A45";
+      ctx.fillStyle = "#FBBF24";
       ctx.beginPath();
       ctx.arc(cellSize * 0.27, -cellSize * 0.27, 6.5, 0, Math.PI * 2);
       ctx.fill();
-      ctx.strokeStyle = "#211A20";
-      ctx.lineWidth = 1.2;
+      ctx.strokeStyle = "#FFF4D6";
+      ctx.lineWidth = 1.3;
       ctx.stroke();
     }
 
-    // Ink warning ring / contamination blot
+    // Ink warning arc / contamination blot
     if (this.inkWarning > 0 || this.contaminated) {
-      ctx.strokeStyle = "#B93242";
-      ctx.lineWidth = 3;
+      ctx.strokeStyle = "#FB7185";
+      ctx.lineWidth = 3.2;
       ctx.beginPath();
       ctx.arc(
         0,
@@ -161,12 +192,12 @@ export class BrushContact {
       ctx.stroke();
 
       if (this.contaminated) {
-        ctx.fillStyle = "rgba(33, 26, 32, 0.85)";
+        ctx.fillStyle = "rgba(33, 26, 32, 0.88)";
         ctx.beginPath();
         ctx.arc(0, 0, cellSize * 0.26, 0, Math.PI * 2);
         ctx.fill();
         ctx.strokeStyle = "#B93242";
-        ctx.lineWidth = 2;
+        ctx.lineWidth = 2.2;
         ctx.stroke();
       }
     }
