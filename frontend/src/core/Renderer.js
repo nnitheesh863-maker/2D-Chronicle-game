@@ -1,7 +1,7 @@
 import { BOARD_LAYOUT, LEVEL_THEMES } from "../levels/LevelConfig.js";
 
-// High-craft 2D Canvas renderer with layered lighting, parchment backdrop,
-// energized DC arcs, rail channels, ink tendrils, and golden finale glow.
+// High-craft 2D Canvas renderer with layered 3D lighting, parchment backdrop,
+// energized DC arcs, rail channels, ink tendrils, golden finale glow, and arrow tutorial.
 
 export class Renderer {
   constructor(canvas, assetManager) {
@@ -20,6 +20,26 @@ export class Renderer {
     this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
+  _drawElectricArc(ctx, x1, y1, x2, y2, seed) {
+    const midX = (x1 + x2) * 0.5 + Math.sin(seed * 9.7) * 5.5;
+    const midY = (y1 + y2) * 0.5 + Math.cos(seed * 11.3) * 5.5;
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(midX, midY);
+    ctx.lineTo(x2, y2);
+    ctx.strokeStyle = "rgba(85, 221, 224, 0.55)";
+    ctx.lineWidth = 2.2;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(midX, midY);
+    ctx.lineTo(x2, y2);
+    ctx.strokeStyle = "rgba(255, 244, 214, 0.75)";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  }
+
   render({
     board,
     player,
@@ -29,6 +49,8 @@ export class Renderer {
     particleSystem,
     animSystem,
     camera,
+    tutorialGuide,
+    selectedContactId,
     finaleProgress = 0,
   }) {
     const ctx = this.ctx;
@@ -43,8 +65,9 @@ export class Renderer {
     ctx.drawImage(bgLayer, 0, 0);
 
     // 2. Ambient candlelight pulse
-    const flicker = 0.85 + Math.sin(animSystem.time * 3.1) * 0.08 + Math.sin(animSystem.time * 7.3) * 0.04;
-    const lightGrad = ctx.createRadialGradient(W * 0.5, H * 0.45, 30, W * 0.5, H * 0.45, 340);
+    const flicker =
+      0.85 + Math.sin(animSystem.time * 3.1) * 0.08 + Math.sin(animSystem.time * 7.3) * 0.04;
+    const lightGrad = ctx.createRadialGradient(W * 0.5, H * 0.45, 30, W * 0.5, H * 0.45, 350);
     lightGrad.addColorStop(0, theme.ambientGlow);
     lightGrad.addColorStop(1, "rgba(0,0,0,0)");
     ctx.save();
@@ -60,15 +83,15 @@ export class Renderer {
 
     // 3. Background mechanical gears behind the board
     ctx.save();
-    ctx.globalAlpha = 0.35;
+    ctx.globalAlpha = 0.42;
     for (const gear of board.gears) {
       gear.render(ctx);
     }
     ctx.restore();
 
-    // 4. Subtle illuminated manuscript grid lines & rail slots
+    // 4. Illuminated manuscript grid lines & recessed 3D rail channels
     ctx.save();
-    ctx.strokeStyle = "rgba(198, 154, 69, 0.16)";
+    ctx.strokeStyle = "rgba(198, 154, 69, 0.18)";
     ctx.lineWidth = 1;
     for (let c = 0; c <= cols; c += 1) {
       const gx = bx + c * cellSize;
@@ -85,15 +108,14 @@ export class Renderer {
       ctx.stroke();
     }
 
-    // Guide rails for gravity-sensitive conductive blocks
     for (const railKey of board.railSet) {
       const [rc, rr] = railKey.split(",").map(Number);
       const rx = bx + rc * cellSize + 8;
       const ry = by + rr * cellSize + 8;
       const rs = cellSize - 16;
-      ctx.fillStyle = "rgba(33, 26, 32, 0.24)";
-      ctx.strokeStyle = "rgba(198, 154, 69, 0.45)";
-      ctx.lineWidth = 1.4;
+      ctx.fillStyle = "rgba(21, 23, 51, 0.34)";
+      ctx.strokeStyle = "rgba(227, 184, 87, 0.55)";
+      ctx.lineWidth = 1.6;
       ctx.beginPath();
       ctx.roundRect(rx, ry, rs, rs, 10);
       ctx.fill();
@@ -115,23 +137,28 @@ export class Renderer {
       contact.render(ctx, cellSize);
     }
 
-    // 6. Animated electrical current beads flowing along active edges
+    // 6. Animated electrical arcs & plasma beads flowing along active edges
     if (electricalState?.activeEdges?.length) {
       ctx.save();
       ctx.globalCompositeOperation = "lighter";
-      const phase = (animSystem.time * 2.2) % 1;
-      for (const edge of electricalState.activeEdges) {
+      const phase = (animSystem.time * 2.3) % 1;
+      electricalState.activeEdges.forEach((edge, idx) => {
         const x1 = bx + (edge.fromCol + 0.5) * cellSize;
         const y1 = by + (edge.fromRow + 0.5) * cellSize;
         const x2 = bx + (edge.toCol + 0.5) * cellSize;
         const y2 = by + (edge.toRow + 0.5) * cellSize;
+
+        if (!animSystem.reducedMotion) {
+          this._drawElectricArc(ctx, x1, y1, x2, y2, animSystem.time * 4 + idx);
+        }
+
         const px = x1 + (x2 - x1) * phase;
         const py = y1 + (y2 - y1) * phase;
         ctx.fillStyle = "#55DDE0";
         ctx.beginPath();
-        ctx.arc(px, py, 3.2, 0, Math.PI * 2);
+        ctx.arc(px, py, 3.6, 0, Math.PI * 2);
         ctx.fill();
-      }
+      });
       ctx.restore();
     }
 
@@ -161,7 +188,10 @@ export class Renderer {
     animSystem.renderPulses(ctx);
     particleSystem.render(ctx);
 
-    // 11. Gravity shift flash overlay
+    // 11. Interactive Arrow Tutorial Overlay
+    tutorialGuide?.render(ctx, board, selectedContactId);
+
+    // 12. Gravity shift flash overlay
     if (gravitySystem.shiftFlash > 0) {
       ctx.save();
       ctx.strokeStyle = "#4B91FF";
@@ -171,10 +201,17 @@ export class Renderer {
       ctx.restore();
     }
 
-    // 12. Level 5 Final Illumination golden curtain sweep
+    // 13. Level 5 Final Illumination golden curtain sweep
     if (finaleProgress > 0) {
       ctx.save();
-      const grad = ctx.createRadialGradient(W * 0.5, H * 0.42, 20, W * 0.5, H * 0.42, 520 * finaleProgress);
+      const grad = ctx.createRadialGradient(
+        W * 0.5,
+        H * 0.42,
+        20,
+        W * 0.5,
+        H * 0.42,
+        520 * finaleProgress,
+      );
       grad.addColorStop(0, `rgba(255, 244, 214, ${0.85 * finaleProgress})`);
       grad.addColorStop(0.5, `rgba(198, 154, 69, ${0.45 * finaleProgress})`);
       grad.addColorStop(1, "rgba(198, 154, 69, 0)");
