@@ -7,6 +7,7 @@ import { GravitySystem } from "../src/engine/GravitySystem.js";
 import { ElectricalSystem } from "../src/engine/ElectricalSystem.js";
 import { CommutatorSystem } from "../src/engine/CommutatorSystem.js";
 import { findGridPathAStar, prioritySteer } from "../src/engine/InkSystem.js";
+import { TutorialGuide } from "../src/ui/TutorialGuide.js";
 
 function findContact(board, id) {
   const c = board.contacts.find((item) => item.id === id);
@@ -152,4 +153,24 @@ test("All 5 chapters (Easy, Medium, Hard) are deterministically solvable", () =>
 
   // Level 5: c1 (1 flip, syncs c4!), c2 (3), c3 (1) -> Action 5 LEFT slides gb1 & gb2; c5 (3), c6 (2)
   verifyLevelSolvable(5, ["c1", "c2", "c2", "c2", "c3", "c5", "c5", "c5", "c6", "c6"]);
+});
+
+test("TutorialGuide arrow prompts advance cleanly from Contact c1 to c2 to Seal", () => {
+  const lm = new LevelManager();
+  const board = lm.buildBoard(1, BOARD_LAYOUT);
+  const guide = new TutorialGuide();
+  guide.enable();
+
+  const step1 = guide.getCurrentPrompt(board, null);
+  assert.ok(step1.label.includes("c1"));
+
+  board.contacts.find((c) => c.id === "c1").flip();
+  const step2 = guide.getCurrentPrompt(board, "c1");
+  assert.ok(step2.label.includes("c2"));
+
+  const c2 = board.contacts.find((c) => c.id === "c2");
+  c2.flip();
+  c2.flip();
+  const step3 = guide.getCurrentPrompt(board, "c2");
+  assert.ok(step3.label.includes("Seal"));
 });
