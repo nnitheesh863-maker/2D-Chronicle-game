@@ -50,6 +50,26 @@
   }
 }
 
+.loading-bar-fill {
+  transition: transform 220ms var(--ease-out);
+}
+
+.flow-arrow {
+  animation: arrowNudge 1.4s var(--ease-in-out) infinite;
+}
+
+@keyframes arrowNudge {
+  0%,
+  100% {
+    transform: translateX(0);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translateX(3px);
+    opacity: 1;
+  }
+}
+
 .ink-bar-fill {
   transition: transform 200ms var(--ease-out), background-color 220ms ease;
   transform-origin: left center;
@@ -67,6 +87,10 @@
   .hud-toast,
   .realm-toast {
     transition: opacity 180ms ease, background-color 180ms ease;
+  }
+
+  .flow-arrow {
+    animation: none;
   }
 
   .menu-btn:active,
