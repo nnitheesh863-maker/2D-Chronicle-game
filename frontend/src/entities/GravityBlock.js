@@ -1,8 +1,8 @@
 import { PORT_OFFSETS } from "../engine/ElectricalSystem.js";
 import { stepSpring } from "../engine/Physics.js";
 
-// Gravity-sensitive copper-and-emerald conductive counterweight block.
-// Slides along rail cells whenever gravity rotates 90 degrees clockwise.
+// 3D-beveled emerald and gold gravity counterweight block.
+// Slides physically along rail channels whenever gravity rotates 90 degrees clockwise.
 
 export class GravityBlock {
   constructor(config, layout) {
@@ -37,48 +37,70 @@ export class GravityBlock {
   render(ctx, cellSize) {
     const x = this.xSpring.value;
     const y = this.ySpring.value;
-    const size = cellSize * 0.66;
+    const size = cellSize * 0.68;
 
     ctx.save();
     ctx.translate(x, y);
 
-    // Beveled emerald-and-brass block silhouette
-    ctx.fillStyle = this.powered ? "#24785D" : "#3E4756";
-    ctx.strokeStyle = this.powered ? "#55DDE0" : "#C69A45";
-    ctx.lineWidth = 2.4;
+    // 3D drop shadow
+    ctx.fillStyle = "rgba(15, 16, 34, 0.45)";
     ctx.beginPath();
-    ctx.roundRect(-size / 2, -size / 2, size, size, 9);
+    ctx.roundRect(-size / 2 + 3.5, -size / 2 + 5.5, size, size, 10);
+    ctx.fill();
+
+    // 3D chamfered emerald-slate body
+    const bodyGrad = ctx.createLinearGradient(-size / 2, -size / 2, size / 2, size / 2);
+    if (this.powered) {
+      bodyGrad.addColorStop(0, "#34D399");
+      bodyGrad.addColorStop(0.5, "#24785D");
+      bodyGrad.addColorStop(1, "#0E3E30");
+    } else {
+      bodyGrad.addColorStop(0, "#64748B");
+      bodyGrad.addColorStop(0.55, "#3E4756");
+      bodyGrad.addColorStop(1, "#1E2430");
+    }
+    ctx.fillStyle = bodyGrad;
+    ctx.strokeStyle = this.powered ? "#55DDE0" : "#E3B857";
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.roundRect(-size / 2, -size / 2, size, size, 10);
     ctx.fill();
     ctx.stroke();
 
-    // Inner chamfer edge
-    ctx.strokeStyle = "rgba(255, 244, 214, 0.35)";
+    // Specular inner rim highlight
+    ctx.strokeStyle = "rgba(255, 244, 214, 0.45)";
     ctx.lineWidth = 1.2;
     ctx.strokeRect(-size / 2 + 4, -size / 2 + 4, size - 8, size - 8);
 
-    // Conductive copper cross-bars
+    // Conductive copper / plasma cross-bars
     if (this.conductive) {
       for (const port of this.ports) {
         const { dc, dr } = PORT_OFFSETS[port];
         ctx.beginPath();
         ctx.moveTo(0, 0);
         ctx.lineTo(dc * (size * 0.48), dr * (size * 0.48));
-        ctx.strokeStyle = this.powered ? "#FFF4D6" : "#A9633C";
-        ctx.lineWidth = 4;
+        ctx.strokeStyle = this.powered ? "#FFF4D6" : "#C69A45";
+        ctx.lineWidth = 4.5;
         ctx.lineCap = "round";
         ctx.stroke();
       }
     }
 
-    // Center gravity plumb diamond
-    ctx.fillStyle = this.powered ? "#55DDE0" : "#C69A45";
+    // Faceted center plumb crystal
+    const gemGrad = ctx.createLinearGradient(-7, -7, 7, 7);
+    gemGrad.addColorStop(0, "#FFF4D6");
+    gemGrad.addColorStop(1, this.powered ? "#55DDE0" : "#D97706");
+    ctx.fillStyle = gemGrad;
     ctx.beginPath();
-    ctx.moveTo(0, -8);
-    ctx.lineTo(8, 0);
-    ctx.lineTo(0, 8);
-    ctx.lineTo(-8, 0);
+    ctx.moveTo(0, -8.5);
+    ctx.lineTo(8.5, 0);
+    ctx.lineTo(0, 8.5);
+    ctx.lineTo(-8.5, 0);
     ctx.closePath();
     ctx.fill();
+    ctx.strokeStyle = "#211A20";
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
 
     ctx.restore();
   }
