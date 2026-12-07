@@ -1,5 +1,8 @@
 import { PORT_OFFSETS } from "../engine/ElectricalSystem.js";
 
+// 3D-shaded turbine Rotor with bevelled brass vanes, sapphire crystal core,
+// and radial charge progress ring.
+
 export class Rotor {
   constructor(config, layout) {
     this.id = config.id;
@@ -8,13 +11,13 @@ export class Rotor {
     this.row = config.row;
     this.ports = config.ports || [0, 1, 2, 3];
     this.targetRpm = config.targetRpm || 3.2;
-    this.chargeRate = config.chargeRate || 0.75; // charge per second when powered
+    this.chargeRate = config.chargeRate || 0.75;
     this.decayRate = config.decayRate || 0.25;
     this.pulseOnFlip = Boolean(config.pulseOnFlip);
 
     this.powered = false;
     this.contaminated = false;
-    this.charge = 0; // 0 .. 1
+    this.charge = 0;
     this.angle = 0;
     this.angularVelocity = 0;
 
@@ -49,9 +52,16 @@ export class Rotor {
     const x = this.centerX;
     const y = this.centerY;
     const half = cellSize * 0.5;
+    const r = cellSize * 0.36;
 
     ctx.save();
     ctx.translate(x, y);
+
+    // 3D drop shadow
+    ctx.fillStyle = "rgba(15, 16, 34, 0.38)";
+    ctx.beginPath();
+    ctx.arc(3, 5, r + 2, 0, Math.PI * 2);
+    ctx.fill();
 
     // Conductive leads
     for (const port of this.ports) {
@@ -59,59 +69,78 @@ export class Rotor {
       ctx.beginPath();
       ctx.moveTo(0, 0);
       ctx.lineTo(dc * half, dr * half);
-      ctx.strokeStyle = "#211A20";
-      ctx.lineWidth = 11;
+      ctx.strokeStyle = "#1A1520";
+      ctx.lineWidth = 11.5;
       ctx.stroke();
       ctx.strokeStyle = this.powered ? "#55DDE0" : "#A9633C";
       ctx.lineWidth = 6;
       ctx.stroke();
     }
 
-    // Outer rotor ring + charge progress arc
-    ctx.fillStyle = "#1E223B";
+    // Outer recessed metallic housing
+    const bodyGrad = ctx.createRadialGradient(-r * 0.3, -r * 0.3, 3, 0, 0, r);
+    bodyGrad.addColorStop(0, "#333969");
+    bodyGrad.addColorStop(1, "#14162F");
+    ctx.fillStyle = bodyGrad;
     ctx.beginPath();
-    ctx.arc(0, 0, cellSize * 0.36, 0, Math.PI * 2);
+    ctx.arc(0, 0, r, 0, Math.PI * 2);
     ctx.fill();
 
-    ctx.strokeStyle = "rgba(198, 154, 69, 0.35)";
+    ctx.strokeStyle = "rgba(198, 154, 69, 0.38)";
     ctx.lineWidth = 4;
     ctx.beginPath();
-    ctx.arc(0, 0, cellSize * 0.38, 0, Math.PI * 2);
+    ctx.arc(0, 0, cellSize * 0.39, 0, Math.PI * 2);
     ctx.stroke();
 
     if (this.charge > 0.01) {
       ctx.strokeStyle = this.isSynchronized ? "#55DDE0" : "#FBBF24";
-      ctx.lineWidth = 4;
+      ctx.lineWidth = 4.2;
+      ctx.lineCap = "round";
       ctx.beginPath();
       ctx.arc(
         0,
         0,
-        cellSize * 0.38,
+        cellSize * 0.39,
         -Math.PI / 2,
         -Math.PI / 2 + Math.PI * 2 * this.charge,
       );
       ctx.stroke();
     }
 
-    // Rotating 4-vane copper armature
+    // Rotating 3D bevelled 4-vane brass armature
     ctx.save();
     ctx.rotate(this.angle);
     for (let i = 0; i < 4; i += 1) {
       ctx.rotate(Math.PI / 2);
-      ctx.fillStyle = this.powered ? "#C69A45" : "#A9633C";
+      const bladeGrad = ctx.createLinearGradient(-4, -cellSize * 0.28, 4, 0);
+      bladeGrad.addColorStop(0, this.powered ? "#FFF4D6" : "#E3B857");
+      bladeGrad.addColorStop(1, "#8A4D2B");
+      ctx.fillStyle = bladeGrad;
       ctx.strokeStyle = "#211A20";
       ctx.lineWidth = 1.4;
       ctx.beginPath();
-      ctx.roundRect(-4, -cellSize * 0.28, 8, cellSize * 0.24, 3);
+      ctx.roundRect(-4.5, -cellSize * 0.28, 9, cellSize * 0.24, 3);
       ctx.fill();
       ctx.stroke();
     }
     ctx.restore();
 
-    // Glowing center jewel
-    ctx.fillStyle = this.isSynchronized ? "#55DDE0" : this.powered ? "#4B91FF" : "#59171B";
+    // Faceted 3D jewel hub
+    const gemGrad = ctx.createRadialGradient(-2, -2, 1, 0, 0, 9);
+    if (this.isSynchronized) {
+      gemGrad.addColorStop(0, "#FFFFFF");
+      gemGrad.addColorStop(0.5, "#55DDE0");
+      gemGrad.addColorStop(1, "#1D4ED8");
+    } else if (this.powered) {
+      gemGrad.addColorStop(0, "#BFDBFE");
+      gemGrad.addColorStop(1, "#2563EB");
+    } else {
+      gemGrad.addColorStop(0, "#FB7185");
+      gemGrad.addColorStop(1, "#59171B");
+    }
+    ctx.fillStyle = gemGrad;
     ctx.beginPath();
-    ctx.arc(0, 0, 8, 0, Math.PI * 2);
+    ctx.arc(0, 0, 8.5, 0, Math.PI * 2);
     ctx.fill();
     ctx.strokeStyle = "#FFF4D6";
     ctx.lineWidth = 1.6;
