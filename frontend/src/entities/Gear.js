@@ -1,4 +1,4 @@
-// Ornate bevelled mechanical gear with crisp tooth silhouettes.
+// 3D-shaded bevelled mechanical gear with radial metallic sheen and cast shadow.
 
 export class Gear {
   constructor({ x, y, radius = 32, teeth = 10, color = "#A9633C", rimColor = "#C69A45", speed = 0.8 }) {
@@ -26,6 +26,13 @@ export class Gear {
 
     ctx.save();
     ctx.translate(this.x, this.y);
+
+    // Subtle 3D cast shadow
+    ctx.fillStyle = "rgba(15, 16, 34, 0.25)";
+    ctx.beginPath();
+    ctx.arc(3, 4, rInner + 2, 0, Math.PI * 2);
+    ctx.fill();
+
     ctx.rotate(this.angle);
 
     ctx.beginPath();
@@ -45,19 +52,23 @@ export class Gear {
     }
     ctx.closePath();
 
-    ctx.fillStyle = this.color;
+    const metalGrad = ctx.createRadialGradient(-rOuter * 0.3, -rOuter * 0.3, 4, 0, 0, rOuter);
+    metalGrad.addColorStop(0, "#FFF4D6");
+    metalGrad.addColorStop(0.35, this.color);
+    metalGrad.addColorStop(1, "#3B2219");
+    ctx.fillStyle = metalGrad;
     ctx.fill();
     ctx.strokeStyle = "#211A20";
     ctx.lineWidth = 1.6;
     ctx.stroke();
 
-    // Inner spokes & hub
-    ctx.fillStyle = "#292B58";
+    // Inner recessed gear plate
+    ctx.fillStyle = "#22254C";
     ctx.beginPath();
     ctx.arc(0, 0, rInner * 0.52, 0, Math.PI * 2);
     ctx.fill();
     ctx.strokeStyle = this.rimColor;
-    ctx.lineWidth = 2;
+    ctx.lineWidth = 2.2;
     ctx.stroke();
 
     ctx.fillStyle = this.rimColor;
