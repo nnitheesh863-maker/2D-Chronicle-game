@@ -44,6 +44,21 @@
           aria-label="Illuminated Manuscript Commutator Board"
         ></canvas>
 
+        <!-- 3D Model Loading Page -->
+        <section id="screen-loading" class="screen-layer loading-screen" aria-label="Loading Chronicle Commutator">
+          <div class="loading-stage">
+            <canvas id="loading-3d-canvas" class="loading-3d-canvas" aria-hidden="true"></canvas>
+            <div class="loading-copy">
+              <h1 class="loading-title">Chronicle Commutator</h1>
+              <p class="loading-status" id="loading-status-text">Awakening Manuscript Folios...</p>
+              <div class="loading-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="loading-bar-wrap">
+                <div class="loading-bar-fill" id="loading-bar-fill"></div>
+              </div>
+              <span class="loading-pct tabular" id="loading-pct">0%</span>
+            </div>
+          </div>
+        </section>
+
         <!-- In-Game HUD Overlay (Top + Bottom Action Dock) -->
         <section id="screen-hud" class="screen-layer hud-layer" hidden>
           <header class="hud-top">
@@ -169,27 +184,49 @@
           </div>
         </section>
 
-        <!-- How To Play Screen -->
+        <!-- How To Play Screen (Visual Arrow Walkthrough) -->
         <section id="screen-how-to" class="screen-layer overlay-screen" hidden aria-label="How to Play">
           <div class="panel-card">
             <header class="panel-header">
               <h2>Manuscript Guide</h2>
               <button type="button" class="close-btn" data-pop-screen aria-label="Close Guide">Close</button>
             </header>
+
+            <div class="arrow-flow-strip" aria-hidden="true">
+              <div class="flow-step">
+                <span class="flow-badge cyan">1. Tap</span>
+                <small>Select</small>
+              </div>
+              <svg class="flow-arrow" viewBox="0 0 28 16"><path d="M2 8h20m0 0l-6-5m6 5l-6 5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div class="flow-step">
+                <span class="flow-badge gold">2. Flip</span>
+                <small>Rotate 90°</small>
+              </div>
+              <svg class="flow-arrow" viewBox="0 0 28 16"><path d="M2 8h20m0 0l-6-5m6 5l-6 5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div class="flow-step">
+                <span class="flow-badge emerald">3. Ignite</span>
+                <small>Power Seal</small>
+              </div>
+            </div>
+
             <ul class="guide-list">
               <li>
-                <strong>1. Flip Brush Contacts:</strong> Tap any contact to select it, then tap again (or press <em>Flip Contact</em> / <kbd>Space</kbd>) to rotate 90° clockwise.
+                <strong>1. Follow the Guide Arrow:</strong> Tap any brush contact to select it, then tap again (or press <em>Flip Contact</em> / <kbd>Space</kbd>) to rotate 90° clockwise.
               </li>
               <li>
-                <strong>2. Power Rotors &amp; Seals:</strong> Connect cyan direct current from the Energy Source through every Rotor to ignite the Central Seal.
+                <strong>2. Power Rotors &amp; Seals:</strong> Route glowing cyan current from the Energy Source through every Rotor to ignite the Central Seal.
               </li>
               <li>
-                <strong>3. 5-Action Gravity Shift:</strong> Every 5th successful action rotates gravity 90° clockwise (DOWN → LEFT → UP → RIGHT), sliding copper bridge blocks along their rails.
+                <strong>3. 5-Action Gravity Wheel:</strong> Every 5th successful action shifts gravity 90° clockwise (DOWN → LEFT → UP → RIGHT), sliding copper bridge blocks along their rails.
               </li>
               <li>
-                <strong>4. Repel Marginalia Ink:</strong> Power emerald Purifier nodes or tap an Ink Wraith directly to banish it before ink contamination hits 100%.
+                <strong>4. Banish Ink Wraiths:</strong> Power emerald Purifiers or tap an Ink Wraith directly before Ink Risk reaches 100%.
               </li>
             </ul>
+
+            <button type="button" id="btn-guided-tutorial" class="menu-btn menu-btn-primary">
+              Launch Arrow-Guided Practice (Ch. 1)
+            </button>
           </div>
         </section>
 
