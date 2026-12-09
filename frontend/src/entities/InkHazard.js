@@ -89,13 +89,24 @@ export class InkHazard {
       ctx.fill();
     }
 
-    // Danger aura ring when locking onto a contact
+    // Danger aura ring & telegraph spikes when locking onto a contact
     if (this.state === "TARGETING" || this.state === "CONTAMINATING") {
+      const auraR = 21 + Math.sin(this.wobblePhase * 2) * 2;
       ctx.strokeStyle = this.state === "CONTAMINATING" ? "#FB7185" : "#F97316";
       ctx.lineWidth = 2.2;
       ctx.beginPath();
-      ctx.arc(0, 0, 21 + Math.sin(this.wobblePhase * 2) * 2, 0, Math.PI * 2);
+      ctx.arc(0, 0, auraR, 0, Math.PI * 2);
       ctx.stroke();
+
+      if (this.state === "CONTAMINATING") {
+        ctx.fillStyle = "#FB7185";
+        for (let s = 0; s < 4; s += 1) {
+          const sa = this.wobblePhase + (s * Math.PI) / 2;
+          ctx.beginPath();
+          ctx.arc(Math.cos(sa) * (auraR + 4), Math.sin(sa) * (auraR + 4), 2.3, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
     }
 
     // Sculpted obsidian-violet ink spirit cloak with crimson rim
