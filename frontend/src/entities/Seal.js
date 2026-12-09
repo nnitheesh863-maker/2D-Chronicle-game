@@ -153,6 +153,15 @@ export class Seal {
     ctx.lineWidth = 1.6;
     ctx.stroke();
 
+    // Multi-ring celestial corona halo when ignited
+    if (this.activated) {
+      ctx.strokeStyle = "rgba(85, 221, 224, 0.72)";
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.arc(0, 0, cellSize * 0.48, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
     // Crisp numeral glyph
     ctx.fillStyle = this.activated ? "#211A20" : "#FFF4D6";
     ctx.font = "800 13px 'Cinzel', Georgia, serif";
