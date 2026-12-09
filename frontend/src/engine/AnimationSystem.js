@@ -81,6 +81,15 @@ export class AnimationSystem {
       ctx.beginPath();
       ctx.arc(pulse.x, pulse.y, radius, 0, Math.PI * 2);
       ctx.stroke();
+
+      // Inner echo shockwave ring
+      if (radius > 14) {
+        ctx.globalAlpha = alpha * 0.55;
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.arc(pulse.x, pulse.y, radius * 0.68, 0, Math.PI * 2);
+        ctx.stroke();
+      }
       ctx.restore();
     }
   }
