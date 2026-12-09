@@ -66,7 +66,7 @@ export class Player {
     ctx.fill();
     ctx.stroke();
 
-    // Emerald mantle with specular edge
+    // Emerald mantle with specular edge & shoulder pauldrons
     const mantleGrad = ctx.createLinearGradient(-12, -4, 12, 10);
     mantleGrad.addColorStop(0, "#34D399");
     mantleGrad.addColorStop(1, "#175943");
@@ -77,6 +77,12 @@ export class Player {
     ctx.lineTo(12, 4);
     ctx.quadraticCurveTo(0, 10, -12, 4);
     ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = "#E3B857";
+    ctx.beginPath();
+    ctx.arc(-10, -3, 3.2, 0, Math.PI * 2);
+    ctx.arc(10, -3, 3.2, 0, Math.PI * 2);
     ctx.fill();
 
     // Beveled 3D brass automaton helm
