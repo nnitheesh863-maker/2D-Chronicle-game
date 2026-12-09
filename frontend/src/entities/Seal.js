@@ -80,7 +80,7 @@ export class Seal {
       ctx.stroke();
     }
 
-    // Golden illumination bloom when activated
+    // Golden illumination bloom & rotating sun-rays when activated
     if (this.activationAnim > 0) {
       const glowR = cellSize * (0.5 + 0.18 * this.activationAnim);
       const grad = ctx.createRadialGradient(0, 0, 4, 0, 0, glowR);
@@ -91,6 +91,19 @@ export class Seal {
       ctx.beginPath();
       ctx.arc(0, 0, glowR, 0, Math.PI * 2);
       ctx.fill();
+
+      ctx.save();
+      ctx.rotate(-this.spinAngle * 0.8);
+      ctx.strokeStyle = "rgba(255, 244, 214, 0.55)";
+      ctx.lineWidth = 1.6;
+      for (let rIdx = 0; rIdx < 12; rIdx += 1) {
+        const ra = (rIdx * Math.PI) / 6;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(ra) * (cellSize * 0.28), Math.sin(ra) * (cellSize * 0.28));
+        ctx.lineTo(Math.cos(ra) * glowR, Math.sin(ra) * glowR);
+        ctx.stroke();
+      }
+      ctx.restore();
     }
 
     // Outer 3D stepped 8-point celestial star bezel
