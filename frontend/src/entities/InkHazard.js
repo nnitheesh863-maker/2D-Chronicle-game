@@ -75,11 +75,19 @@ export class InkHazard {
     ctx.save();
     ctx.translate(this.x, this.y);
 
-    // 3D cast ground shadow
+    // 3D cast ground shadow & swirling crimson-violet ink wisps
     ctx.fillStyle = "rgba(15, 16, 34, 0.38)";
     ctx.beginPath();
     ctx.ellipse(2, 16, 13, 5, 0, 0, Math.PI * 2);
     ctx.fill();
+
+    for (let i = 0; i < 3; i += 1) {
+      const wa = this.wobblePhase * 1.4 + (i * Math.PI * 2) / 3;
+      ctx.fillStyle = "rgba(168, 85, 247, 0.35)";
+      ctx.beginPath();
+      ctx.arc(Math.cos(wa) * 14, Math.sin(wa) * 10, 3.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
 
     // Danger aura ring when locking onto a contact
     if (this.state === "TARGETING" || this.state === "CONTAMINATING") {
