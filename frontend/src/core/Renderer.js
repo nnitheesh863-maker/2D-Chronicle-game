@@ -159,6 +159,17 @@ export class Renderer {
       ctx.roundRect(rx, ry, rs, rs, 10);
       ctx.fill();
       ctx.stroke();
+
+      // Engraved rail guide groove & brass corner rivets
+      ctx.strokeStyle = "rgba(85, 221, 224, 0.16)";
+      ctx.lineWidth = 1;
+      ctx.strokeRect(rx + 6, ry + 6, rs - 12, rs - 12);
+      ctx.fillStyle = "#D4A64A";
+      for (const [dx, dy] of [[rx + 5, ry + 5], [rx + rs - 5, ry + 5], [rx + 5, ry + rs - 5], [rx + rs - 5, ry + rs - 5]]) {
+        ctx.beginPath();
+        ctx.arc(dx, dy, 1.8, 0, Math.PI * 2);
+        ctx.fill();
+      }
     }
     ctx.restore();
 
