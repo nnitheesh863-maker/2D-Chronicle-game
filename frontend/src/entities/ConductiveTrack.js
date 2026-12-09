@@ -141,7 +141,7 @@ export class ConductiveTrack {
       ctx.stroke();
       ctx.restore();
 
-      // Faceted glowing cyan crystal orb
+      // Faceted glowing cyan crystal orb & counter-rotating solar flare ring
       const grad = ctx.createRadialGradient(-3, -3, 2, 0, 0, cellSize * 0.25 * pulse);
       grad.addColorStop(0, "#FFFFFF");
       grad.addColorStop(0.45, "#55DDE0");
@@ -150,6 +150,18 @@ export class ConductiveTrack {
       ctx.beginPath();
       ctx.arc(0, 0, cellSize * 0.27 * pulse, 0, Math.PI * 2);
       ctx.fill();
+
+      ctx.save();
+      ctx.rotate(-this.pulseTime * 2.1);
+      ctx.strokeStyle = "rgba(255, 244, 214, 0.72)";
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(-10, 0);
+      ctx.lineTo(10, 0);
+      ctx.moveTo(0, -10);
+      ctx.lineTo(0, 10);
+      ctx.stroke();
+      ctx.restore();
     } else if (this.type === "purifier") {
       const purGrad = ctx.createRadialGradient(-4, -4, 2, 0, 0, cellSize * 0.27);
       if (this.powered) {
