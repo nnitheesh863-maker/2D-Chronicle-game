@@ -162,6 +162,15 @@ export class BrushContact {
         ctx.lineWidth = 2.8;
         ctx.stroke();
       }
+
+      // Spherical contact terminal bead at arm tip
+      ctx.fillStyle = this.contaminated ? "#523D46" : this.powered ? "#55DDE0" : "#E3B857";
+      ctx.beginPath();
+      ctx.arc(dc * (armLen - 2), dr * (armLen - 2), 4.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#171219";
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
       ctx.restore();
     }
 
