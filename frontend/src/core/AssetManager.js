@@ -67,24 +67,32 @@ export class AssetManager {
     ctx.lineWidth = 1;
     ctx.strokeRect(20, 20, width - 40, height - 40);
 
-    // Corner filigree flourishes
+    // Corner filigree flourishes & illuminated gold-leaf medallions
     const corners = [
       [20, 20, 1, 1],
       [width - 20, 20, -1, 1],
       [20, height - 20, 1, -1],
       [width - 20, height - 20, -1, -1],
     ];
-    ctx.strokeStyle = "#C69A45";
-    ctx.lineWidth = 1.8;
+    ctx.strokeStyle = "#D4A64A";
+    ctx.lineWidth = 1.9;
     for (const [cx, cy, sx, sy] of corners) {
       ctx.beginPath();
-      ctx.moveTo(cx, cy + sy * 22);
-      ctx.quadraticCurveTo(cx, cy, cx + sx * 22, cy);
+      ctx.moveTo(cx, cy + sy * 26);
+      ctx.quadraticCurveTo(cx, cy, cx + sx * 26, cy);
       ctx.stroke();
+
       ctx.beginPath();
-      ctx.arc(cx + sx * 8, cy + sy * 8, 3, 0, Math.PI * 2);
-      ctx.fillStyle = "#C69A45";
+      ctx.moveTo(cx + sx * 6, cy + sy * 18);
+      ctx.bezierCurveTo(cx + sx * 6, cy + sy * 6, cx + sx * 18, cy + sy * 6, cx + sx * 18, cy + sy * 6);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(cx + sx * 9, cy + sy * 9, 3.5, 0, Math.PI * 2);
+      ctx.fillStyle = "#FFF4D6";
       ctx.fill();
+      ctx.strokeStyle = "#D4A64A";
+      ctx.stroke();
     }
     ctx.restore();
 
