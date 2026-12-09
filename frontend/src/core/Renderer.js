@@ -74,6 +74,23 @@ export class Renderer {
     ctx.globalAlpha = flicker;
     ctx.fillStyle = lightGrad;
     ctx.fillRect(0, 0, W, H);
+
+    // Warm brass corner sconce candlelight halos
+    const sconceSpots = [
+      [26, 26],
+      [W - 26, 26],
+      [26, H - 26],
+      [W - 26, H - 26],
+    ];
+    for (const [sx, sy] of sconceSpots) {
+      const cg = ctx.createRadialGradient(sx, sy, 2, sx, sy, 58);
+      cg.addColorStop(0, "rgba(255, 224, 150, 0.32)");
+      cg.addColorStop(1, "rgba(255, 224, 150, 0)");
+      ctx.fillStyle = cg;
+      ctx.beginPath();
+      ctx.arc(sx, sy, 58, 0, Math.PI * 2);
+      ctx.fill();
+    }
     ctx.restore();
 
     if (!board) {
