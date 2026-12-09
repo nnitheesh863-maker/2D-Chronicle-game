@@ -111,6 +111,14 @@ export class ParticleSystem {
         ctx.lineTo(p.x - d * 0.7, p.y);
         ctx.closePath();
         ctx.fill();
+      } else if (p.kind === "spark" && Math.hypot(p.vx, p.vy) > 15) {
+        ctx.strokeStyle = p.color;
+        ctx.lineWidth = Math.max(1.5, p.size * 0.8);
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(p.x - p.vx * 0.04, p.y - p.vy * 0.04);
+        ctx.stroke();
       } else {
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size * (0.45 + 0.55 * p.alpha), 0, Math.PI * 2);
