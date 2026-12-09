@@ -21,21 +21,25 @@ export class Renderer {
   }
 
   _drawElectricArc(ctx, x1, y1, x2, y2, seed) {
-    const midX = (x1 + x2) * 0.5 + Math.sin(seed * 9.7) * 5.5;
-    const midY = (y1 + y2) * 0.5 + Math.cos(seed * 11.3) * 5.5;
-    ctx.beginPath();
-    ctx.moveTo(x1, y1);
-    ctx.lineTo(midX, midY);
-    ctx.lineTo(x2, y2);
-    ctx.strokeStyle = "rgba(85, 221, 224, 0.55)";
-    ctx.lineWidth = 2.2;
-    ctx.stroke();
+    const midX = (x1 + x2) * 0.5 + Math.sin(seed * 9.7) * 5.8;
+    const midY = (y1 + y2) * 0.5 + Math.cos(seed * 11.3) * 5.8;
+    const qX = (x1 + midX) * 0.5 + Math.cos(seed * 13.1) * 3.2;
+    const qY = (y1 + midY) * 0.5 + Math.sin(seed * 15.7) * 3.2;
 
     ctx.beginPath();
     ctx.moveTo(x1, y1);
+    ctx.lineTo(qX, qY);
     ctx.lineTo(midX, midY);
     ctx.lineTo(x2, y2);
-    ctx.strokeStyle = "rgba(255, 244, 214, 0.75)";
+    ctx.strokeStyle = "rgba(75, 145, 255, 0.45)";
+    ctx.lineWidth = 4.2;
+    ctx.stroke();
+
+    ctx.strokeStyle = "rgba(85, 221, 224, 0.72)";
+    ctx.lineWidth = 2.2;
+    ctx.stroke();
+
+    ctx.strokeStyle = "rgba(255, 244, 214, 0.9)";
     ctx.lineWidth = 1;
     ctx.stroke();
   }
