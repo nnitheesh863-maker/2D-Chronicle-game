@@ -105,6 +105,15 @@ export class BrushContact {
     ctx.lineWidth = 2.4;
     ctx.stroke();
 
+    // 4 micro-brass bezel rivets
+    ctx.fillStyle = "#E3B857";
+    for (let i = 0; i < 4; i += 1) {
+      const ra = (i * Math.PI) / 2 + Math.PI / 4;
+      ctx.beginPath();
+      ctx.arc(Math.cos(ra) * (diskR - 5), Math.sin(ra) * (diskR - 5), 1.8, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
     // Top-left specular bevel highlight & porcelain crescent sheen
     ctx.strokeStyle = "rgba(255, 244, 214, 0.55)";
     ctx.lineWidth = 1.6;
