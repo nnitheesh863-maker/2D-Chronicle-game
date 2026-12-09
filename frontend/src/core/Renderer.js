@@ -120,8 +120,16 @@ export class Renderer {
     }
     ctx.restore();
 
-    // 4. Illuminated manuscript grid lines & recessed 3D rail channels
+    // 4. 3D bevelled mahogany-and-brass recessed tray & manuscript grid lines
     ctx.save();
+    ctx.fillStyle = "rgba(18, 20, 46, 0.14)";
+    ctx.strokeStyle = "rgba(212, 166, 74, 0.58)";
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    ctx.roundRect(bx - 5, by - 5, cols * cellSize + 10, rows * cellSize + 10, 12);
+    ctx.fill();
+    ctx.stroke();
+
     ctx.strokeStyle = "rgba(198, 154, 69, 0.18)";
     ctx.lineWidth = 1;
     for (let c = 0; c <= cols; c += 1) {
