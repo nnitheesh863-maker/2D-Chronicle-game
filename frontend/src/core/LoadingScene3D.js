@@ -189,6 +189,18 @@ export class LoadingScene3D {
       keystone.position.z = 0.36;
       rootGroup.add(keystone);
 
+      // Luminous additive-style energy halo shell around the keystone
+      const keystoneHalo = new THREE.Mesh(
+        new THREE.SphereGeometry(0.68, 24, 24),
+        new THREE.MeshBasicMaterial({
+          color: 0x55dde0,
+          transparent: true,
+          opacity: 0.16,
+        }),
+      );
+      keystoneHalo.position.z = 0.36;
+      rootGroup.add(keystoneHalo);
+
       // 5. 8 Orbiting Vibrant Gem Runes (rainbow manuscript jewel spectrum)
       const runeColors = [0x55dde0, 0xfbbf24, 0xfb7185, 0x34d399, 0xa855f7, 0x4b91ff, 0xf97316, 0xfff4d6];
       const runes = runeColors.map((hex, idx) => {
