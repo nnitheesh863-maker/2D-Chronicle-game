@@ -62,14 +62,24 @@ export class Gear {
     ctx.lineWidth = 1.6;
     ctx.stroke();
 
-    // Inner recessed gear plate
+    // Inner recessed gear plate & radial clockwork spokes
     ctx.fillStyle = "#22254C";
     ctx.beginPath();
-    ctx.arc(0, 0, rInner * 0.52, 0, Math.PI * 2);
+    ctx.arc(0, 0, rInner * 0.56, 0, Math.PI * 2);
     ctx.fill();
     ctx.strokeStyle = this.rimColor;
     ctx.lineWidth = 2.2;
     ctx.stroke();
+
+    ctx.strokeStyle = this.rimColor;
+    ctx.lineWidth = 2.4;
+    for (let s = 0; s < 4; s += 1) {
+      const sa = (s * Math.PI) / 2;
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(sa) * rInner * 0.2, Math.sin(sa) * rInner * 0.2);
+      ctx.lineTo(Math.cos(sa) * rInner * 0.55, Math.sin(sa) * rInner * 0.55);
+      ctx.stroke();
+    }
 
     ctx.fillStyle = this.rimColor;
     ctx.beginPath();
