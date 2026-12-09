@@ -172,6 +172,17 @@ export class BrushContact {
       ctx.lineWidth = 1.2;
       ctx.stroke();
       ctx.restore();
+
+    // Sculpted brass lock emblem on locked contacts
+    if (this.locked) {
+      ctx.strokeStyle = "#E3B857";
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.arc(0, -2, 3.5, Math.PI, 0);
+      ctx.stroke();
+      ctx.fillStyle = "#E3B857";
+      ctx.fillRect(-4, -2, 8, 6);
+    }
     }
 
     // Raised 3D brass dome pivot
@@ -188,6 +199,17 @@ export class BrushContact {
     ctx.stroke();
 
     ctx.restore();
+
+    // Sculpted brass lock emblem on locked contacts
+    if (this.locked) {
+      ctx.strokeStyle = "#E3B857";
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.arc(0, -2, 3.5, Math.PI, 0);
+      ctx.stroke();
+      ctx.fillStyle = "#E3B857";
+      ctx.fillRect(-4, -2, 8, 6);
+    }
 
     // Linked commutator jewel indicator
     if (this.linkedContactId || this.ringGroup) {
@@ -226,5 +248,16 @@ export class BrushContact {
     }
 
     ctx.restore();
+
+    // Sculpted brass lock emblem on locked contacts
+    if (this.locked) {
+      ctx.strokeStyle = "#E3B857";
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.arc(0, -2, 3.5, Math.PI, 0);
+      ctx.stroke();
+      ctx.fillStyle = "#E3B857";
+      ctx.fillRect(-4, -2, 8, 6);
+    }
   }
 }
