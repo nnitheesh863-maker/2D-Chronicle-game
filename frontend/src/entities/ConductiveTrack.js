@@ -55,10 +55,20 @@ export class ConductiveTrack {
       ctx.fill();
       ctx.stroke();
 
-      // Inner bevel highlight
+      // Inner bevel highlight & carved gold masonry rune
       ctx.strokeStyle = "rgba(255, 244, 214, 0.28)";
       ctx.lineWidth = 1.2;
       ctx.strokeRect(-s / 2 + 5, -s / 2 + 5, s - 10, s - 10);
+
+      ctx.strokeStyle = "rgba(212, 166, 74, 0.4)";
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(0, -10);
+      ctx.lineTo(10, 0);
+      ctx.lineTo(0, 10);
+      ctx.lineTo(-10, 0);
+      ctx.closePath();
+      ctx.stroke();
       ctx.restore();
       return;
     }
