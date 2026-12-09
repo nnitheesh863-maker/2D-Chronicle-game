@@ -245,6 +245,24 @@ export class Renderer {
       inkGrad.addColorStop(1, `rgba(33, 26, 32, ${intensity})`);
       ctx.fillStyle = inkGrad;
       ctx.fillRect(0, 0, W, H);
+
+      // Animated creeping marginalia ink tendrils from page borders
+      ctx.save();
+      ctx.fillStyle = `rgba(33, 26, 32, ${Math.min(0.65, intensity)})`;
+      const reach = (inkSystem.corruption / 100) * 34;
+      for (let i = 0; i < 6; i += 1) {
+        const ty = by + 40 + i * 110;
+        const sway = Math.sin(animSystem.time * 2.2 + i) * 6;
+        ctx.beginPath();
+        ctx.moveTo(0, ty - 14);
+        ctx.quadraticCurveTo(reach + sway, ty, 0, ty + 14);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(W, ty - 14);
+        ctx.quadraticCurveTo(W - reach - sway, ty, W, ty + 14);
+        ctx.fill();
+      }
+      ctx.restore();
     }
 
     // 9. Chronicle Tinkerer character
