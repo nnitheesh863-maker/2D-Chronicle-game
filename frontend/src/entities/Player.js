@@ -120,6 +120,16 @@ export class Player {
     ctx.lineTo(0, -14);
     ctx.stroke();
 
+    // Glowing cyan spark halo at tuning key tip
+    const staffGlow = ctx.createRadialGradient(0, -16, 1, 0, -16, 10 + this.actionAnim * 6);
+    staffGlow.addColorStop(0, "rgba(255, 244, 214, 0.95)");
+    staffGlow.addColorStop(0.5, "rgba(85, 221, 224, 0.55)");
+    staffGlow.addColorStop(1, "rgba(85, 221, 224, 0)");
+    ctx.fillStyle = staffGlow;
+    ctx.beginPath();
+    ctx.arc(0, -16, 10 + this.actionAnim * 6, 0, Math.PI * 2);
+    ctx.fill();
+
     ctx.strokeStyle = "#55DDE0";
     ctx.lineWidth = 2.2;
     ctx.beginPath();
