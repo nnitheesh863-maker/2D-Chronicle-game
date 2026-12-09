@@ -215,9 +215,14 @@ export class ConductiveTrack {
         ctx.restore();
       }
     } else if (this.ports.length > 0) {
-      ctx.fillStyle = this.powered ? "#55DDE0" : "#C69A45";
+      // Metallic copper junction collar at track elbows/intersections
+      ctx.fillStyle = "#1A1520";
       ctx.beginPath();
-      ctx.arc(0, 0, 5.8, 0, Math.PI * 2);
+      ctx.arc(0, 0, 8.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = this.powered ? "#55DDE0" : "#D4A64A";
+      ctx.beginPath();
+      ctx.arc(0, 0, 5.5, 0, Math.PI * 2);
       ctx.fill();
     }
 
