@@ -58,6 +58,26 @@ export class AssetManager {
     }
     ctx.restore();
 
+    // Subtle celestial astrolabe watermark centered under the manuscript stage
+    ctx.save();
+    ctx.translate(width * 0.5, height * 0.47);
+    ctx.strokeStyle = "rgba(198, 154, 69, 0.14)";
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.arc(0, 0, 178, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(0, 0, 134, 0, Math.PI * 2);
+    ctx.stroke();
+    for (let i = 0; i < 8; i += 1) {
+      const a = (i * Math.PI) / 4;
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(a) * 65, Math.sin(a) * 65);
+      ctx.lineTo(Math.cos(a) * 178, Math.sin(a) * 178);
+      ctx.stroke();
+    }
+    ctx.restore();
+
     // Ornamental double manuscript frame
     ctx.save();
     ctx.strokeStyle = theme.borderAccent;
