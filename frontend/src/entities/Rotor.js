@@ -63,6 +63,17 @@ export class Rotor {
     ctx.arc(3, 5, r + 2, 0, Math.PI * 2);
     ctx.fill();
 
+    // Synchronized radial turquoise-gold energy bloom
+    if (this.isSynchronized) {
+      const bloom = ctx.createRadialGradient(0, 0, r * 0.4, 0, 0, r + 14);
+      bloom.addColorStop(0, "rgba(85, 221, 224, 0.35)");
+      bloom.addColorStop(1, "rgba(85, 221, 224, 0)");
+      ctx.fillStyle = bloom;
+      ctx.beginPath();
+      ctx.arc(0, 0, r + 14, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
     // Conductive leads
     for (const port of this.ports) {
       const { dc, dr } = PORT_OFFSETS[port];
