@@ -98,7 +98,14 @@ export class Renderer {
     ctx.restore();
 
     if (!board) {
-      camera.restore(ctx);
+      // Cinematic warm-to-deep-indigo manuscript edge vignette
+    const vignette = ctx.createRadialGradient(W * 0.5, H * 0.5, 220, W * 0.5, H * 0.5, 560);
+    vignette.addColorStop(0, "rgba(18, 20, 46, 0)");
+    vignette.addColorStop(1, "rgba(12, 13, 30, 0.34)");
+    ctx.fillStyle = vignette;
+    ctx.fillRect(0, 0, W, H);
+
+    camera.restore(ctx);
       return;
     }
 
@@ -325,6 +332,13 @@ export class Renderer {
       ctx.fillRect(0, 0, W, H);
       ctx.restore();
     }
+
+    // Cinematic warm-to-deep-indigo manuscript edge vignette
+    const vignette = ctx.createRadialGradient(W * 0.5, H * 0.5, 220, W * 0.5, H * 0.5, 560);
+    vignette.addColorStop(0, "rgba(18, 20, 46, 0)");
+    vignette.addColorStop(1, "rgba(12, 13, 30, 0.34)");
+    ctx.fillStyle = vignette;
+    ctx.fillRect(0, 0, W, H);
 
     camera.restore(ctx);
   }
