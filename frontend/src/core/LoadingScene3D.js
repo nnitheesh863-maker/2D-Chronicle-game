@@ -217,18 +217,18 @@ export class LoadingScene3D {
         return mesh;
       });
 
-      // 6. Floating 3D Stardust Particles
-      const dustPositions = new Float32Array(48 * 3);
-      for (let i = 0; i < 48; i += 1) {
-        dustPositions[i * 3] = (Math.random() - 0.5) * 6;
-        dustPositions[i * 3 + 1] = (Math.random() - 0.5) * 6;
-        dustPositions[i * 3 + 2] = (Math.random() - 0.5) * 3 - 0.5;
+      // 6. Floating 3D Dual-Tone Starfield Particles
+      const dustPositions = new Float32Array(72 * 3);
+      for (let i = 0; i < 72; i += 1) {
+        dustPositions[i * 3] = (Math.random() - 0.5) * 7.5;
+        dustPositions[i * 3 + 1] = (Math.random() - 0.5) * 7.5;
+        dustPositions[i * 3 + 2] = (Math.random() - 0.5) * 4 - 1.0;
       }
       const dustGeo = new THREE.BufferGeometry();
       dustGeo.setAttribute("position", new THREE.BufferAttribute(dustPositions, 3));
       const dustCloud = new THREE.Points(
         dustGeo,
-        new THREE.PointsMaterial({ color: 0xfff4d6, size: 0.065, transparent: true, opacity: 0.75 }),
+        new THREE.PointsMaterial({ color: 0xfff4d6, size: 0.07, transparent: true, opacity: 0.8 }),
       );
       scene.add(dustCloud);
 
