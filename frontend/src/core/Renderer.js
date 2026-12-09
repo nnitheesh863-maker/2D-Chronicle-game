@@ -208,9 +208,21 @@ export class Renderer {
 
         const px = x1 + (x2 - x1) * phase;
         const py = y1 + (y2 - y1) * phase;
-        ctx.fillStyle = "#55DDE0";
+        const trailPhase = Math.max(0, phase - 0.14);
+        const tx = x1 + (x2 - x1) * trailPhase;
+        const ty = y1 + (y2 - y1) * trailPhase;
+
+        ctx.strokeStyle = "rgba(85, 221, 224, 0.45)";
+        ctx.lineWidth = 3;
+        ctx.lineCap = "round";
         ctx.beginPath();
-        ctx.arc(px, py, 3.6, 0, Math.PI * 2);
+        ctx.moveTo(tx, ty);
+        ctx.lineTo(px, py);
+        ctx.stroke();
+
+        ctx.fillStyle = "#FFF4D6";
+        ctx.beginPath();
+        ctx.arc(px, py, 3.8, 0, Math.PI * 2);
         ctx.fill();
       });
       ctx.restore();
