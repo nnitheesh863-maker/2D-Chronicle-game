@@ -81,6 +81,20 @@ export class Renderer {
       return;
     }
 
+    // Floating illuminated manuscript runes drifting around the outer margins
+    ctx.save();
+    ctx.font = "700 13px 'Cinzel', Georgia, serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    const glyphs = ["☉", "☽", "⚙", "✦", "❖", "⚡"];
+    for (let i = 0; i < glyphs.length; i += 1) {
+      const gx = i % 2 === 0 ? 18 : W - 18;
+      const gy = 190 + i * 95 + Math.sin(animSystem.time * 1.4 + i) * 7;
+      ctx.fillStyle = "rgba(212, 166, 74, 0.45)";
+      ctx.fillText(glyphs[i], gx, gy);
+    }
+    ctx.restore();
+
     // 3. Background mechanical gears behind the board
     ctx.save();
     ctx.globalAlpha = 0.42;
