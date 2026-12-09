@@ -123,7 +123,15 @@ export class TutorialGuide {
     ctx.lineTo(x, tipY);
     ctx.stroke();
 
-    // Arrowhead
+    // Glowing tip pulse + arrowhead
+    const tipGlow = ctx.createRadialGradient(x, tipY + 4, 2, x, tipY + 4, 18);
+    tipGlow.addColorStop(0, "rgba(255, 244, 214, 0.7)");
+    tipGlow.addColorStop(1, "rgba(85, 221, 224, 0)");
+    ctx.fillStyle = tipGlow;
+    ctx.beginPath();
+    ctx.arc(x, tipY + 4, 18, 0, Math.PI * 2);
+    ctx.fill();
+
     ctx.fillStyle = prompt.color;
     ctx.strokeStyle = "#211A20";
     ctx.lineWidth = 2;
