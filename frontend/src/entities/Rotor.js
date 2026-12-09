@@ -86,6 +86,17 @@ export class Rotor {
     ctx.arc(0, 0, r, 0, Math.PI * 2);
     ctx.fill();
 
+    // Machined stator spokes inside the turbine cavity
+    ctx.strokeStyle = "rgba(212, 166, 74, 0.28)";
+    ctx.lineWidth = 1.5;
+    for (let s = 0; s < 8; s += 1) {
+      const sa = (s * Math.PI) / 4;
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(sa) * 9, Math.sin(sa) * 9);
+      ctx.lineTo(Math.cos(sa) * (r - 4), Math.sin(sa) * (r - 4));
+      ctx.stroke();
+    }
+
     ctx.strokeStyle = "rgba(198, 154, 69, 0.38)";
     ctx.lineWidth = 4;
     ctx.beginPath();
