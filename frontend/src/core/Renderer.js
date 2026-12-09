@@ -257,6 +257,28 @@ export class Renderer {
     // 11. Interactive Arrow Tutorial Overlay
     tutorialGuide?.render(ctx, board, selectedContactId);
 
+    // Dynamic 3D Gravity Compass Rose indicator in lower-right manuscript margin
+    ctx.save();
+    ctx.translate(W - 44, by + rows * cellSize + 36);
+    ctx.fillStyle = "rgba(25, 26, 54, 0.88)";
+    ctx.strokeStyle = "#D4A64A";
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.arc(0, 0, 20, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.rotate(gravitySystem.displayAngle);
+    ctx.fillStyle = "#55DDE0";
+    ctx.beginPath();
+    ctx.moveTo(13, 0);
+    ctx.lineTo(-6, -6);
+    ctx.lineTo(-3, 0);
+    ctx.lineTo(-6, 6);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+
     // 12. Gravity shift flash overlay
     if (gravitySystem.shiftFlash > 0) {
       ctx.save();
