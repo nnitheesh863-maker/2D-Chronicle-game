@@ -102,9 +102,20 @@ export class ParticleSystem {
         ctx.globalCompositeOperation = "lighter";
       }
       ctx.fillStyle = p.color;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.size * (0.45 + 0.55 * p.alpha), 0, Math.PI * 2);
-      ctx.fill();
+      if (p.kind === "dust" && p.size > 2) {
+        const d = p.size * 1.4;
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y - d);
+        ctx.lineTo(p.x + d * 0.7, p.y);
+        ctx.lineTo(p.x, p.y + d);
+        ctx.lineTo(p.x - d * 0.7, p.y);
+        ctx.closePath();
+        ctx.fill();
+      } else {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size * (0.45 + 0.55 * p.alpha), 0, Math.PI * 2);
+        ctx.fill();
+      }
       ctx.restore();
     }
   }
