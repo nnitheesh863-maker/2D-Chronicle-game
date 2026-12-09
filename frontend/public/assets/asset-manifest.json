@@ -1,13 +1,13 @@
 {
   "game": "G1665: Chronicle Commutator",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "logicalResolution": "540x960",
   "aspectRatio": "9:16",
   "assets": [
     {
       "id": "loading_astrolabe_3d",
       "kind": "webgl_threejs_with_3d_fallback",
-      "role": "3D metallic astrolabe gimbal rings, faceted cyan prism core, and orbiting shards",
+      "role": "3D extruded 8-point celestial star seal, 12-tooth copper gear, prism keystone halo, and starfield",
       "source": "authored_original",
       "license": "project-owned",
       "technical_checks_passed": true

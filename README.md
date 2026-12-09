@@ -8,8 +8,9 @@
 
 ## Highlights & Visual Experience
 
-- **3D Astrolabe Loading Page:** Opens with a real-time 3D rotating golden gimbal, faceted cyan prism core, and orbiting colored shards (Three.js WebGL with an automatic built-in 3D perspective fallback when offline).
-- **3D-Shaded Manuscript Graphics:** Every gear, brush contact, turbine rotor, gravity slider, seal medallion, and character features layered metallic gradients, directional cast shadows, specular rim highlights, and crackling electric arcs.
+- **3D Celestial Seal Loading Page:** Opens with an extruded 3D 8-point golden star seal, 12-tooth copper gear, glowing prism keystone halo, and 8 orbiting rune gems (Three.js WebGL with a matching 3D perspective fallback when offline).
+- **3D-Shaded Manuscript Graphics:** Every gear, brush contact, turbine rotor, gravity slider, seal medallion, and character features layered metallic gradients, directional cast shadows, specular bevel rims, corner candlelight, floating runes, dynamic Gravity Compass Rose, and crackling plasma arcs.
+- **Chapter & Star Counters:** Live completion tracking (`Completed: X / 5 Chapters · ★ Y / 15`) across the Main Menu and Select Chapter screens.
 - **Arrow-Guided "How to Play":** Chapter 1 and the *Launch Arrow-Guided Practice* mode render a live animated arrow over the exact next contact to tap and flip, paired with a visual arrow-flow chart in the Manuscript Guide.
 - **Vibrant, Intentional Color Harmony:** Warm parchment, royal indigo, emerald crystal, polished copper, 24k gold, cyan plasma, and crimson ink hazards designed for clear silhouettes and high contrast on phones and desktops.
 
