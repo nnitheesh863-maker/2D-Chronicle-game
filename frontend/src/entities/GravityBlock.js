@@ -67,10 +67,18 @@ export class GravityBlock {
     ctx.fill();
     ctx.stroke();
 
-    // Specular inner rim highlight
+    // Specular inner rim highlight & corner brass brackets
     ctx.strokeStyle = "rgba(255, 244, 214, 0.45)";
     ctx.lineWidth = 1.2;
     ctx.strokeRect(-size / 2 + 4, -size / 2 + 4, size - 8, size - 8);
+
+    ctx.fillStyle = "#E3B857";
+    const cOff = size / 2 - 5;
+    for (const [bx, by] of [[-cOff, -cOff], [cOff, -cOff], [-cOff, cOff], [cOff, cOff]]) {
+      ctx.beginPath();
+      ctx.arc(bx, by, 2.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
 
     // Conductive copper / plasma cross-bars
     if (this.conductive) {
