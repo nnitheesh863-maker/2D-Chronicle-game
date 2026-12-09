@@ -105,12 +105,17 @@ export class BrushContact {
     ctx.lineWidth = 2.4;
     ctx.stroke();
 
-    // Top-left specular bevel highlight
-    ctx.strokeStyle = "rgba(255, 244, 214, 0.45)";
-    ctx.lineWidth = 1.4;
+    // Top-left specular bevel highlight & porcelain crescent sheen
+    ctx.strokeStyle = "rgba(255, 244, 214, 0.55)";
+    ctx.lineWidth = 1.6;
     ctx.beginPath();
-    ctx.arc(0, 0, diskR - 3, Math.PI * 0.9, Math.PI * 1.65);
+    ctx.arc(0, 0, diskR - 3, Math.PI * 0.88, Math.PI * 1.68);
     ctx.stroke();
+
+    ctx.fillStyle = "rgba(255, 244, 214, 0.08)";
+    ctx.beginPath();
+    ctx.ellipse(-diskR * 0.25, -diskR * 0.28, diskR * 0.45, diskR * 0.22, -0.5, 0, Math.PI * 2);
+    ctx.fill();
 
     // Rotating 3D copper/plasma brush arms
     ctx.save();
