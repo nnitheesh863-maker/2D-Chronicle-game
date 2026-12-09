@@ -197,6 +197,22 @@ export class ConductiveTrack {
         ctx.beginPath();
         ctx.arc(0, 0, ring, 0, Math.PI * 2);
         ctx.stroke();
+
+        // Hexagonal emerald ward ring
+        ctx.save();
+        ctx.rotate(this.pulseTime * 0.9);
+        ctx.strokeStyle = "rgba(85, 221, 224, 0.4)";
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        for (let i = 0; i < 6; i += 1) {
+          const ha = (i * Math.PI) / 3;
+          const hr = cellSize * 0.34;
+          if (i === 0) ctx.moveTo(Math.cos(ha) * hr, Math.sin(ha) * hr);
+          else ctx.lineTo(Math.cos(ha) * hr, Math.sin(ha) * hr);
+        }
+        ctx.closePath();
+        ctx.stroke();
+        ctx.restore();
       }
     } else if (this.ports.length > 0) {
       ctx.fillStyle = this.powered ? "#55DDE0" : "#C69A45";
