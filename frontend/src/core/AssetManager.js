@@ -46,15 +46,23 @@ export class AssetManager {
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, width, height);
 
-    // Subtle organic fiber grain
+    // Subtle organic fiber grain & deckle crease lines
     ctx.save();
     for (let i = 0; i < 420; i += 1) {
       const x = (Math.sin(i * 12.9898) * 43758.5453) % 1;
       const y = (Math.sin(i * 78.233) * 43758.5453) % 1;
       const px = Math.abs(x) * width;
       const py = Math.abs(y) * height;
-      ctx.fillStyle = i % 2 === 0 ? "rgba(255,244,214,0.06)" : "rgba(33,26,32,0.05)";
+      ctx.fillStyle = i % 2 === 0 ? "rgba(255,244,214,0.07)" : "rgba(33,26,32,0.06)";
       ctx.fillRect(px, py, 2 + (i % 3), 1.5);
+    }
+    ctx.strokeStyle = "rgba(33, 26, 32, 0.08)";
+    ctx.lineWidth = 1;
+    for (let yLine = 110; yLine < height - 110; yLine += 180) {
+      ctx.beginPath();
+      ctx.moveTo(24, yLine);
+      ctx.quadraticCurveTo(width * 0.5, yLine + 4, width - 24, yLine - 2);
+      ctx.stroke();
     }
     ctx.restore();
 
